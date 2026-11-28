@@ -290,6 +290,7 @@ export const tools = [
   { name: "PDF Compressor", url: "https://pdfcompress.devsamc.xyz", tagline: "Shrink PDFs for email and upload limits.", hue: 10, glyph: "PC" },
   { name: "Word Counter", url: "https://words.devsamc.xyz", tagline: "Words, characters, reading time and keywords.", hue: 235, glyph: "WC" },
   { name: "Password Generator", url: "https://password.devsamc.xyz", tagline: "Strong passwords and memorable passphrases.", hue: 165, glyph: "PW" },
+  { name: "Photo Inspector", url: "https://photo.devsamc.xyz", tagline: "See where a photo has been and remove its metadata.", hue: 110, glyph: "PI" },
 ];
 
 // AdSense for the tools hub only (/tools/*). Keep disabled until approval + slot IDs.

@@ -398,6 +398,31 @@ export const hubTools: HubTool[] = [
     ],
     related: ["qr-code-generator", "dev-formatter", "javascript-obfuscator"],
   },
+  {
+    ...byName("Photo Inspector"),
+    slug: "photo-inspector",
+    category: "Images",
+    description:
+      "Photo Inspector shows what a photo says about itself: when and where it was taken, the camera, the app that saved it, AI labels and Content Credentials, and clues about how it was shared. It can then remove the metadata, without re-saving the image, before you share it.",
+    howItWorks: [
+      "Drop one or more photos.",
+      "Read the report: date, camera, GPS location, AI labels and clues about where the photo has been.",
+      "Download a clean copy with all metadata removed, or just the location.",
+    ],
+    features: [
+      { title: "Plain-language clues", body: "Spots WhatsApp, Telegram and Facebook downloads, screenshots, edits, crops and heavy compression." },
+      { title: "AI labels", body: "Reads C2PA Content Credentials, IPTC AI tags and Stable Diffusion settings." },
+      { title: "Location on a map", body: "Shows GPS coordinates with altitude and direction. The map only loads when you ask for it." },
+      { title: "Lossless removal", body: "JPG, PNG and WebP are cleaned without re-encoding, so quality stays the same." },
+    ],
+    useCases: ["Checking a viral photo before sharing it", "Finding where your own photo was taken", "Removing location from photos before posting them"],
+    faqs: [
+      { q: "Can it find the original source of any photo?", a: "Not on its own. Shared photos usually lose their metadata, so the tool shows what's left and links to reverse image search engines to find older copies." },
+      { q: "Are my photos uploaded?", a: "No. Everything happens in your browser." },
+      { q: "Can it tell if an image is AI-generated?", a: "It finds the labels AI tools add. If they're there, that's strong evidence; if not, it proves nothing, because screenshots and re-saves remove them." },
+    ],
+    related: ["background-remover", "image-converter", "image-compressor"],
+  },
 ];
 
 export const getHubTool = (slug: string) => hubTools.find((t) => t.slug === slug);
