@@ -279,7 +279,7 @@ export const tools = [
   { name: "Image Converter", url: "https://image.devsamc.xyz", tagline: "HEIC, WebP, PNG, JPG, AVIF and more.", hue: 45, glyph: "IM" },
   { name: "PDF to Image", url: "https://pdf2img.devsamc.xyz", tagline: "Turn PDF pages into high-quality images.", hue: 25, glyph: "P→" },
   { name: "Image Compressor", url: "https://compress.devsamc.xyz", tagline: "Shrink images by up to 80% with mozjpeg.", hue: 185, glyph: "CP" },
-  { name: "PDF Toolkit", url: "https://pdf.devsamc.xyz", tagline: "Merge, split, rotate and create PDFs.", hue: 350, glyph: "PDF" },
+  { name: "PDF Tools", url: "https://pdf.devsamc.xyz", tagline: "Edit, sign, merge, split and protect PDFs.", hue: 350, glyph: "PDF" },
   { name: "QR Code Generator", url: "https://qr.devsamc.xyz", tagline: "Styled QR codes for links, Wi-Fi and WhatsApp.", hue: 295, glyph: "QR" },
   { name: "QR Code Scanner", url: "https://qrscan.devsamc.xyz", tagline: "Scan QR codes with your camera or an image.", hue: 280, glyph: "SC" },
   { name: "Dev Formatter", url: "https://dev.devsamc.xyz", tagline: "JSON, Base64, URL encoding and JWTs.", hue: 85, glyph: "{}" },
