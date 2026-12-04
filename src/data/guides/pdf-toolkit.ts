@@ -34,9 +34,9 @@ export const guide: Guide = {
     {
       heading: "Redaction: hiding versus removing",
       paragraphs: [
-        "This is the most important difference to understand before you share a sensitive document. Drawing a black box over text in most editors, including a whiteout or shape in the Edit tool here, only places a box **on top** of the text. The words are still underneath. Anyone can often copy them, search for them, or move the box away in another editor. The same is true of Crop.",
+        "This is the most important difference to understand before you share a sensitive document. Drawing a black box over text in most editors, including a whiteout or shape in the Edit tool here, only places a box **on top** of the text. The words are still underneath, and anyone can often copy or search for them. The same is true of Crop.",
         "The **Redact** tool works differently. You drag boxes over names, account numbers or anything else (in black, white or grey). When you download, every page with a box is rebuilt as an image with the boxes burned in, at about 180 DPI so text stays readable. Pages without boxes are copied normally. The original text and images of a redacted page aren't carried over to the new file at all, so they can't be copied, searched or recovered from it.",
-        "The trade-off is that text on redacted pages can no longer be selected or searched. Before sending, open the downloaded file and try to select the text under a box. You shouldn't be able to.",
+        "The trade-off is that text on redacted pages can no longer be selected or searched. Before sending, try to select the text under a box in the downloaded file. You shouldn't be able to.",
       ],
     },
     {
@@ -63,7 +63,7 @@ export const guide: Guide = {
         { title: "Sharing a bank statement", body: "Redact the account details, then add a watermark naming who it's for. To post a page online instead, convert it with [PDF to Image](/tools/pdf-to-image/)." },
       ],
       after: [
-        "Every tool runs in your browser using open-source PDF libraries. Your documents are never uploaded, and the original file on your device is never changed: each tool creates a new file for you to download.",
+        "Every tool runs in your browser. Your documents are never uploaded, and each tool creates a new file, leaving your original unchanged.",
       ],
     },
   ],
