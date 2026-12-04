@@ -1,0 +1,45 @@
+---
+import ProsePage from "@/components/ProsePage.astro";
+import { person, toolsRepo } from "@/data/site";
+---
+
+<ProsePage
+  title="Contact · devsamc.xyz"
+  description="How to contact Samuel Ogbodo about devsamc.xyz and its free browser tools, and where to report bugs."
+  label="Contact"
+  heading="Contact"
+>
+  <section>
+    <h2>Email</h2>
+    <p>
+      For questions about the site, the tools, privacy, or working together, email
+      <a href={`mailto:${person.email}`}>{person.email}</a>. I usually reply within a day.
+    </p>
+  </section>
+
+  <section>
+    <h2>Bugs and feature requests</h2>
+    <p>
+      If a tool isn't working as it should, the quickest way to get it fixed is to
+      <a href={`${toolsRepo}/issues`} target="_blank" rel="noopener">open an issue on GitHub</a>. Please include:
+    </p>
+    <ul>
+      <li>which tool you were using, and the page address;</li>
+      <li>your browser and device, for example Chrome on Android or Safari on iPhone;</li>
+      <li>what you did, what you expected, and what happened instead.</li>
+    </ul>
+    <p>
+      GitHub issues are public, so don't attach personal files or documents. If a problem only happens with a private file, describe
+      it, or email me instead.
+    </p>
+  </section>
+
+  <section>
+    <h2>Elsewhere</h2>
+    <p>
+      You can also find me on <a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a> and
+      <a href={person.github} target="_blank" rel="noopener">GitHub</a>. For more about who runs this site, see the
+      <a href="/about/">about page</a>.
+    </p>
+  </section>
+</ProsePage>
