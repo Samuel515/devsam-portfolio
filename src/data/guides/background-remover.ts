@@ -23,10 +23,10 @@ export const guide: Guide = {
     {
       heading: "Photos that work best, and worst",
       list: [
-        { title: "Best", body: "a single clear subject (a person, a product, a pet) in good, even light, with some contrast against the background. Portraits, product shots on a table and pets on a sofa usually come out cleanly." },
-        { title: "Usually fine", body: "hair and fur. The soft mask handles them better than a manual cut-out, especially with the GPU model." },
-        { title: "Harder", body: "subjects the same colour as the background, such as a white shirt against a white wall; very dark or blurry photos; and crowds, where the model has to guess which person is \"the subject\"." },
-        { title: "Hardest", body: "glass, smoke, water and thin see-through fabric, which have no clear edge; and fine gaps such as bicycle spokes or the space between fingers, which may be filled in." },
+        { title: "Best:", body: "a single clear subject (a person, a product, a pet) in good, even light, with some contrast against the background. Portraits, product shots on a table and pets on a sofa usually come out cleanly." },
+        { title: "Usually fine:", body: "hair and fur. The soft mask handles them better than a manual cut-out, especially with the GPU model." },
+        { title: "Harder:", body: "subjects the same colour as the background, such as a white shirt against a white wall; very dark or blurry photos; and crowds, where the model has to guess which person is \"the subject\"." },
+        { title: "Hardest:", body: "glass, smoke, water and thin see-through fabric, which have no clear edge; and fine gaps such as bicycle spokes or the space between fingers, which may be filled in." },
       ],
       after: [
         "Very large images are scaled down to 4,096 pixels on the longest side before processing, which is still more than enough for print or the web.",

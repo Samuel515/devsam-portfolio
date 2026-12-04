@@ -34,7 +34,7 @@ export const guide: Guide = {
         { title: "Shared or downloaded", body: "File names and sizes typical of WhatsApp, Telegram and Facebook, Meta's download marker, missing camera details and heavy compression all suggest a copy that has passed through an app." },
         { title: "Edited", body: "The name of the app that last saved it, an Adobe edit history, a save date later than the capture date, or an embedded preview whose shape doesn't match the photo (a sign of cropping)." },
         { title: "AI labels", body: "IPTC \"made by generative AI\" labels, AI credit lines, Content Credentials, and the prompt and settings that Stable Diffusion tools write into PNG files." },
-        { title: "Screenshots", body: "iPhone screenshot markers, screenshot file names, and phone-screen-shaped PNGs." },
+        { title: "Screenshots:", body: "iPhone screenshot markers, screenshot file names, and phone-screen-shaped PNGs." },
       ],
       after: [
         "Everything the file contains is also listed in full under **All metadata** if you want the raw values.",

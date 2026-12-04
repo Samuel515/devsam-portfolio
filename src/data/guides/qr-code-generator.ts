@@ -52,8 +52,8 @@ export const guide: Guide = {
         "There's no single correct size, because it depends on how far away people will be and how dense the code is. Two rules of thumb work well in practice:",
       ],
       list: [
-        { title: "A sensible minimum", body: "about 2 × 2 cm (just under an inch) for something held in the hand, such as a business card or a product label, with a short link." },
-        { title: "Scale with distance", body: "make the code roughly one tenth of the scanning distance. A code read from a metre away should be about 10 cm wide; one on a poster read from three metres should be about 30 cm." },
+        { title: "A sensible minimum:", body: "about 2 × 2 cm (just under an inch) for something held in the hand, such as a business card or a product label, with a short link." },
+        { title: "Scale with distance:", body: "make the code roughly one tenth of the scanning distance. A code read from a metre away should be about 10 cm wide; one on a poster read from three metres should be about 30 cm." },
       ],
       after: ["Dense codes (long content, high error correction, or a logo) need to be bigger than these figures."],
     },
