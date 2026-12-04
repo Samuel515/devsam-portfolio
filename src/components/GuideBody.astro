@@ -1,0 +1,45 @@
+---
+// Renders long-form guide sections as static HTML in one readable column.
+import type { GuideSection } from "@/data/guides/types";
+import { inline } from "@/lib/inline";
+
+interface Props {
+  sections: GuideSection[];
+}
+const { sections } = Astro.props;
+---
+
+<div class="space-y-14 text-base leading-relaxed text-muted">
+  {
+    sections.map((s) => (
+      <section class="reveal">
+        <h2 class="text-[clamp(1.4rem,2.6vw,1.9rem)] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-fg">{s.heading}</h2>
+        {s.paragraphs?.map((p) => <p class="mt-4 text-pretty" set:html={inline(p)} />)}
+        {s.steps && (
+          <ol class="mt-5 space-y-3">
+            {s.steps.map((step, i) => (
+              <li class="flex gap-4">
+                <span class="mt-[3px] font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span class="text-pretty" set:html={inline(step)} />
+              </li>
+            ))}
+          </ol>
+        )}
+        {s.list && (
+          <ul class="mt-5 space-y-3">
+            {s.list.map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-[10px] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                <span class="text-pretty">
+                  {item.title && <strong class="font-medium text-fg" set:html={inline(item.title) + (/[.?!:]$/.test(item.title) ? " " : ". ")} />}
+                  <Fragment set:html={inline(item.body)} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {s.after?.map((p) => <p class="mt-4 text-pretty" set:html={inline(p)} />)}
+      </section>
+    ))
+  }
+</div>
