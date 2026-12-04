@@ -1,0 +1,43 @@
+---
+// Shell for plain text pages (About, Contact, Terms): one readable column under the site nav.
+import Base from "@/layouts/Base.astro";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  label: string;
+  heading: string;
+  updated?: string;
+}
+const { title, description, label, heading, updated } = Astro.props;
+---
+
+<Base title={title} description={description} showAds={false}>
+  <slot name="head" slot="head" />
+  <Nav />
+  <main id="main">
+    <section class="pt-36 pb-20 sm:pt-44 sm:pb-28">
+      <div class="mx-auto max-w-3xl px-5 sm:px-8">
+        <p class="label reveal"><span class="text-accent">{label}</span> / devsamc.xyz</p>
+        <h1 class="reveal mt-4 text-[clamp(2.25rem,6vw,4rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance">{heading}</h1>
+        {updated && <p class="reveal mt-6 text-sm text-subtle">Last updated {updated}</p>}
+        <div class="prose-page reveal mt-12 space-y-10 text-base leading-relaxed text-muted">
+          <slot />
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style is:global>
+  .prose-page h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; color: var(--fg); }
+  .prose-page h2 + p, .prose-page h2 + ul { margin-top: 0.75rem; }
+  .prose-page p + p { margin-top: 0.75rem; }
+  .prose-page ul { display: grid; gap: 0.5rem; padding-left: 1.1rem; list-style: disc; }
+  .prose-page li::marker { color: var(--accent); }
+  .prose-page a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+  .prose-page a:hover { color: var(--accent); }
+</style>

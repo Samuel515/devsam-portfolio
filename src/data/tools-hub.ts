@@ -1,4 +1,6 @@
 import { tools as baseTools } from "./site";
+import type { Guide } from "./guides/types";
+import { guides } from "./guides";
 
 export type HubTool = {
   slug: string;
@@ -14,6 +16,8 @@ export type HubTool = {
   useCases: string[];
   faqs: { q: string; a: string }[];
   related: string[];
+  /** Long-form guide, rendered between Features and the FAQ. */
+  guide: Guide;
 };
 
 const byName = (name: string) => {
@@ -22,7 +26,7 @@ const byName = (name: string) => {
   return t;
 };
 
-export const hubTools: HubTool[] = [
+const hubToolsBase: Omit<HubTool, "guide">[] = [
   {
     ...byName("Markdown Reader"),
     slug: "markdown-reader",
@@ -424,6 +428,12 @@ export const hubTools: HubTool[] = [
     related: ["background-remover", "image-converter", "image-compressor"],
   },
 ];
+
+export const hubTools: HubTool[] = hubToolsBase.map((t) => {
+  const guide = guides[t.slug];
+  if (!guide) throw new Error(`Missing guide: ${t.slug}`);
+  return { ...t, guide };
+});
 
 export const getHubTool = (slug: string) => hubTools.find((t) => t.slug === slug);
 

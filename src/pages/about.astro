@@ -1,0 +1,78 @@
+---
+import ProsePage from "@/components/ProsePage.astro";
+import { person, toolsRepo, tools } from "@/data/site";
+---
+
+<ProsePage
+  title="About devsamc.xyz · Samuel Ogbodo"
+  description="Who runs devsamc.xyz and its free browser tools, why the tools run on your device, and how to report a problem."
+  label="About"
+  heading="About this site"
+>
+  <section>
+    <h2>Who runs it</h2>
+    <p>
+      devsamc.xyz is run by {person.name}, a fullstack software engineer based in {person.location}. I'm the co-founder and CTO
+      of <a href="https://veritywave.com" target="_blank" rel="noopener">VerityWave</a>, and I hold a BSc in Computer Science from Renaissance
+      University, Enugu. The <a href="/">home page</a> covers my work and the products I lead. This page is about the free tools.
+    </p>
+  </section>
+
+  <section>
+    <h2>What the tools hub is for</h2>
+    <p>
+      The <a href="/tools/">tools hub</a> collects {tools.length} free utilities for everyday jobs with files and text: converting and
+      compressing images, editing, signing and shrinking PDFs, making and scanning QR codes, formatting code, generating passwords and
+      checking what a photo reveals about where it was taken. Each tool has its own site, and each has a guide here that explains how
+      it works, what its settings do and how to fix common problems.
+    </p>
+    <p>
+      Many free tools online ask you to upload your files, create an account, or put up with watermarks and daily limits. These
+      don't: there's no sign-up and no watermark, and nothing is uploaded.
+    </p>
+  </section>
+
+  <section>
+    <h2>Why everything runs in your browser</h2>
+    <p>
+      The tools do their work on your own device, using JavaScript, WebAssembly and background workers in the browser. When you
+      convert a photo or sign a PDF, the file is processed where it already is and the result is saved straight back to your device.
+    </p>
+    <ul>
+      <li><strong>Privacy.</strong> Your files never reach my servers, so contracts, ID documents and personal photos stay with you.</li>
+      <li><strong>Speed.</strong> There's no upload or download wait, which matters on slow or expensive mobile data.</li>
+      <li><strong>No accounts or limits.</strong> Without a server doing the work for each file, there's nothing to ration.</li>
+    </ul>
+    <p>
+      A few tools download extra code the first time you need it, such as the AI model in Background Remover. The
+      <a href="/tools/privacy/">privacy policy</a> lists these and explains what they can see.
+    </p>
+  </section>
+
+  <section>
+    <h2>Open source</h2>
+    <p>
+      The source code for every tool is public under the MIT licence at
+      <a href={toolsRepo} target="_blank" rel="noopener">{toolsRepo.replace("https://", "")}</a>. Anyone can read it to check what a
+      tool does with their files, run it themselves, or suggest improvements.
+    </p>
+  </section>
+
+  <section>
+    <h2>Free, with ads</h2>
+    <p>
+      The tools are free to use. To help cover the cost of running them, pages on this site may show ads from Google AdSense. Ads
+      never have access to the files you process. See the <a href="/tools/privacy/">privacy policy</a> for how ad cookies work and how
+      to opt out of personalised ads, and the <a href="/terms/">terms of use</a> for the rules that apply to the tools.
+    </p>
+  </section>
+
+  <section>
+    <h2>Reporting a problem</h2>
+    <p>
+      If a tool gives a wrong result, fails on a file, or a guide is out of date, please
+      <a href={`${toolsRepo}/issues`} target="_blank" rel="noopener">open an issue on GitHub</a> with the tool name, your browser and
+      device, and what happened. Don't attach private files. For anything else, see the <a href="/contact/">contact page</a>.
+    </p>
+  </section>
+</ProsePage>
