@@ -7,6 +7,10 @@ interface Props {
   sections: GuideSection[];
 }
 const { sections } = Astro.props;
+
+// "**JPG** is the safe choice…" runs on from the title; "**Contrast.** Phones need…" is a label.
+const leadIn = (title: string, body: string) =>
+  /^[a-z(`"]/.test(body) || /[.?!:]$/.test(title) ? " " : ". ";
 ---
 
 <div class="space-y-14 text-base leading-relaxed text-muted">
@@ -31,7 +35,7 @@ const { sections } = Astro.props;
               <li class="flex gap-3">
                 <span class="mt-[10px] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                 <span class="text-pretty">
-                  {item.title && <strong class="font-medium text-fg" set:html={inline(item.title) + (/[.?!:]$/.test(item.title) ? " " : ". ")} />}
+                  {item.title && <strong class="font-medium text-fg" set:html={inline(item.title) + leadIn(item.title, item.body)} />}
                   <Fragment set:html={inline(item.body)} />
                 </span>
               </li>
