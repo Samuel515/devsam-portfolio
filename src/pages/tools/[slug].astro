@@ -3,6 +3,8 @@ import Base from "@/layouts/Base.astro";
 import Nav from "@/components/Nav.astro";
 import Footer from "@/components/Footer.astro";
 import AdSlot from "@/components/AdSlot.astro";
+import GuideBody from "@/components/GuideBody.astro";
+import { inline } from "@/lib/inline";
 import { hubTools, getHubTool } from "@/data/tools-hub";
 
 export function getStaticPaths() {
@@ -141,9 +143,20 @@ const faqLd = {
       </div>
     </section>
 
+    <section class="border-t border-line py-20 sm:py-28" aria-labelledby="guide">
+      <div class="mx-auto max-w-3xl px-5 sm:px-8">
+        <p class="label reveal"><span class="text-accent">03</span> / Guide</p>
+        <h2 id="guide" class="reveal mt-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">Using {tool.name}, in depth.</h2>
+        <p class="reveal mt-6 text-lg leading-relaxed text-muted text-pretty" set:html={inline(tool.guide.intro)} />
+        <div class="mt-14">
+          <GuideBody sections={tool.guide.sections} />
+        </div>
+      </div>
+    </section>
+
     <section class="border-t border-line py-20 sm:py-28" aria-labelledby="faq">
       <div class="mx-auto max-w-3xl px-5 sm:px-8">
-        <p class="label reveal"><span class="text-accent">03</span> / FAQ</p>
+        <p class="label reveal"><span class="text-accent">04</span> / FAQ</p>
         <h2 id="faq" class="reveal mt-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">Common questions.</h2>
         <div class="mt-10 border-t border-line">
           {tool.faqs.map((f) => (
@@ -162,7 +175,7 @@ const faqLd = {
     {related.length > 0 && (
       <section class="border-t border-line py-20 sm:py-28" aria-labelledby="related">
         <div class="mx-auto max-w-6xl px-5 sm:px-8">
-          <p class="label reveal"><span class="text-accent">04</span> / Related tools</p>
+          <p class="label reveal"><span class="text-accent">05</span> / Related tools</p>
           <h2 id="related" class="reveal mt-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">More tools you might need.</h2>
           <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r, i) => r && (

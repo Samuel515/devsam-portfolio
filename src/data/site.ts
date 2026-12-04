@@ -98,7 +98,7 @@ export const products: Project[] = [
     url: "https://nexusbotix.io",
     urlLabel: "nexusbotix.io",
     image: "/projects/nexusbotix.webp",
-    role: "Frontend Lead engineer",
+    role: "Frontend Lead",
     summary:
       "An embeddable AI chat widget that answers, engages and converts, with a companion web app for teams.",
     highlights: [
@@ -162,18 +162,18 @@ export const skills = [
   { group: "Frontend", items: ["React", "TypeScript", "Next.js", "TanStack", "Astro", "Tailwind CSS", "GSAP", "Three.js"] },
   { group: "Backend", items: ["Node.js", "NestJS", "FastAPI", "Deno", "Supabase", "PostgreSQL", "Redis", "BullMQ", "Celery"] },
   { group: "Infrastructure", items: ["Cloudflare (DNS, Pages, Workers)", "AWS Amplify", "Docker", "GitLab CI"] },
-  { group: "Craft", items: ["UI/UX & design systems", "API design", "SEO & Core Web Vitals", "Web3", "Security fundamentals"] },
+  { group: "Craft", items: ["UI/UX & design systems", "API design", "SEO & Core Web Vitals", "Security fundamentals"] },
 ];
 
 export const experience = [
   {
     role: "Co-Founder & CTO",
-    org: "VerityWave Innovations Ltd.",
+    org: "VerityWave",
     period: "2025 – Present",
     detail: "Lead engineering across VerityWave, VeriPay and ALIDU, from architecture and product to deployment and DNS.",
   },
   {
-    role: "Senior Frontend Developer",
+    role: "Frontend Lead",
     org: "Nexus Botix · Part-time",
     period: "Sep 2024 – Present",
     detail: "",
