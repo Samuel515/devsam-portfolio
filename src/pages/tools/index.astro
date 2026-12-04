@@ -6,6 +6,7 @@ import SectionHeader from "@/components/SectionHeader.astro";
 import AdSlot from "@/components/AdSlot.astro";
 import { hubTools, hubCategories } from "@/data/tools-hub";
 import { toolsRepo } from "@/data/site";
+import { articles } from "@/data/articles";
 
 const title = "Free Browser Tools · devsam tools";
 const description = "Free, private browser tools by Samuel Ogbodo. Convert images, work with PDFs, generate QR codes, format code, and more. Your files stay on your device.";
@@ -96,10 +97,34 @@ const itemList = {
       </div>
     </section>
 
-    <section class="border-t border-line py-20 sm:py-28" aria-labelledby="trust">
+    <section class="border-t border-line py-20 sm:py-28" aria-label="Guides">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeader
           index="02"
+          label="Guides"
+          title="Practical how-tos."
+          intro="Step-by-step answers to common problems with files, photos and passwords, with sources for the facts they rely on."
+        />
+        <ul class="grid gap-4 md:grid-cols-2">
+          {articles.map((a, i) => (
+            <li class="reveal" style={`--delay: ${(i % 2) * 60}ms`}>
+              <a href={`/tools/guides/${a.slug}/`} class="card group block h-full p-6">
+                <h3 class="text-lg font-semibold tracking-tight text-balance">{a.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{a.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="reveal mt-8 text-sm text-muted">
+          <a href="/tools/guides/" class="text-fg underline decoration-line-strong underline-offset-4 hover:text-accent">All guides</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="border-t border-line py-20 sm:py-28" aria-labelledby="trust">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeader
+          index="03"
           label="Why these tools"
           title="Built to be useful, not noisy."
           intro="The goal is simple: open a tool, finish the task, and move on. No account, no clutter, and no file uploads for normal use."
