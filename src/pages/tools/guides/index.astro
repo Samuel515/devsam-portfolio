@@ -1,0 +1,65 @@
+---
+import Base from "@/layouts/Base.astro";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import { articles, formatDate } from "@/data/articles";
+
+const title = "Guides: Practical How-Tos for Files, Photos and Passwords | devsam";
+const description =
+  "Plain, practical guides: shrinking PDFs for upload portals, opening iPhone HEIC photos on Windows, removing location from photos, choosing image formats and making strong passwords.";
+
+const listLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Guides",
+  itemListElement: articles.map((a, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: `https://devsamc.xyz/tools/guides/${a.slug}/`,
+    name: a.title,
+  })),
+};
+---
+
+<Base title={title} description={description} showAds={true}>
+  <script type="application/ld+json" set:html={JSON.stringify(listLd)} slot="head" />
+  <Nav />
+  <main id="main">
+    <section class="pt-36 pb-20 sm:pt-44 sm:pb-28">
+      <div class="mx-auto max-w-3xl px-5 sm:px-8">
+        <nav aria-label="Breadcrumb" class="reveal">
+          <ol class="flex flex-wrap items-center gap-2 font-mono text-xs text-subtle">
+            <li><a href="/tools/" class="hover:text-fg transition-colors">Tools</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-muted">Guides</li>
+          </ol>
+        </nav>
+        <h1 class="reveal mt-6 text-[clamp(2.25rem,6vw,4rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance">Guides</h1>
+        <p class="reveal mt-6 text-lg leading-relaxed text-muted text-pretty">
+          Practical, step-by-step answers to everyday problems with files, photos and passwords. Each one explains the why as well as
+          the how, and links to its sources.
+        </p>
+
+        <ul class="mt-14 space-y-4">
+          {
+            articles.map((a, i) => (
+              <li class="reveal" style={`--delay: ${i * 60}ms`}>
+                <a href={`/tools/guides/${a.slug}/`} class="card group block p-6">
+                  <h2 class="text-xl font-semibold tracking-tight text-balance">{a.title}</h2>
+                  <p class="mt-2 text-sm leading-relaxed text-muted">{a.description}</p>
+                  <p class="mt-3 font-mono text-xs text-subtle">Updated {formatDate(a.updated)}</p>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="reveal mt-12 text-sm text-muted">
+          Looking for help with a specific tool? Every tool has its own in-depth guide on the
+          <a href="/tools/" class="text-fg underline decoration-line-strong underline-offset-4 hover:text-accent">tools page</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
