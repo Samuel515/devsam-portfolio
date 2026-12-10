@@ -1,6 +1,7 @@
 ---
 import ProsePage from "@/components/ProsePage.astro";
-import { person, toolsRepo, tools } from "@/data/site";
+import { person, toolsRepo } from "@/data/site";
+import { hubTools } from "@/data/tools-hub";
 ---
 
 <ProsePage
@@ -21,10 +22,10 @@ import { person, toolsRepo, tools } from "@/data/site";
   <section>
     <h2>What the tools hub is for</h2>
     <p>
-      The <a href="/tools/">tools hub</a> collects {tools.length} free utilities for everyday jobs with files and text: converting and
-      compressing images, editing, signing and shrinking PDFs, making and scanning QR codes, formatting code, generating passwords and
-      checking what a photo reveals about where it was taken. Each tool has its own site, and each has a guide here that explains how
-      it works, what its settings do and how to fix common problems.
+      The <a href="/tools/">tools hub</a> collects {hubTools.length} free utilities for everyday jobs with files and text: converting and
+      compressing images, turning bank statements into Excel, editing, signing and shrinking PDFs, making and scanning QR codes, formatting code, generating passwords and
+      checking what a photo reveals about where it was taken. Each tool's page also explains how it works,
+      what its settings do and how to fix common problems.
     </p>
     <p>
       Many free tools online ask you to upload your files, create an account, or put up with watermarks and daily limits. These

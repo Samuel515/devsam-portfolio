@@ -54,7 +54,7 @@ const itemList = {
           index="01"
           label="All tools"
           title="Pick a tool, get the job done."
-          intro="Each tool has its own page with usage details, features, and FAQs. Open the tool directly, or read the guide first."
+          intro="Open a tool and start straight away. Each page also has a guide and answers to common questions."
         />
 
         <AdSlot slot="hubTop" class="mb-12" />
@@ -82,8 +82,7 @@ const itemList = {
                       </div>
                       <p class="mt-4 text-sm leading-relaxed text-subtle">{t.description}</p>
                       <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                        <a href={`/tools/${t.slug}/`} class="text-fg underline decoration-line-strong underline-offset-4 hover:text-accent">Read guide</a>
-                        <a href={t.url} target="_blank" rel="noopener" class="text-muted underline decoration-line-strong underline-offset-4 hover:text-fg">Open tool</a>
+                        <a href={`/tools/${t.slug}/`} class="text-fg underline decoration-line-strong underline-offset-4 hover:text-accent">Open {t.name}</a>
                       </div>
                     </article>
                   </li>

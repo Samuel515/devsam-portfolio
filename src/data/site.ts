@@ -272,26 +272,7 @@ export const contact = {
   body: "I'm open to full-time roles, freelance and contract work, and collaborations. I'm also glad to talk with investors about VerityWave and with reviewers about study opportunities.",
 };
 
-// Free, open-source browser tools at *.devsamc.xyz. Hues match each tool's accent colour.
 export const toolsRepo = "https://github.com/Samuel515/devsam-tools";
-export const tools = [
-  { name: "Markdown Reader", url: "https://md.devsamc.xyz", tagline: "Read, edit and export Markdown files.", hue: 255, glyph: "MD" },
-  { name: "Image Converter", url: "https://image.devsamc.xyz", tagline: "HEIC, WebP, PNG, JPG, AVIF and more.", hue: 45, glyph: "IM" },
-  { name: "PDF to Image", url: "https://pdf2img.devsamc.xyz", tagline: "Turn PDF pages into high-quality images.", hue: 25, glyph: "P→" },
-  { name: "Image Compressor", url: "https://compress.devsamc.xyz", tagline: "Shrink images by up to 80% with mozjpeg.", hue: 185, glyph: "CP" },
-  { name: "PDF Tools", url: "https://pdf.devsamc.xyz", tagline: "Edit, sign, merge, split and protect PDFs.", hue: 350, glyph: "PDF" },
-  { name: "QR Code Generator", url: "https://qr.devsamc.xyz", tagline: "Styled QR codes for links, Wi-Fi and WhatsApp.", hue: 295, glyph: "QR" },
-  { name: "QR Code Scanner", url: "https://qrscan.devsamc.xyz", tagline: "Scan QR codes with your camera or an image.", hue: 280, glyph: "SC" },
-  { name: "Dev Formatter", url: "https://dev.devsamc.xyz", tagline: "JSON, Base64, URL encoding and JWTs.", hue: 85, glyph: "{}" },
-  { name: "Code Minifier", url: "https://minify.devsamc.xyz", tagline: "Minify JavaScript, CSS, HTML and JSON.", hue: 215, glyph: "MN" },
-  { name: "JavaScript Obfuscator", url: "https://obfuscate.devsamc.xyz", tagline: "Protect JavaScript from copying.", hue: 140, glyph: "OB" },
-  { name: "Background Remover", url: "https://bg.devsamc.xyz", tagline: "AI background removal that runs in the browser.", hue: 320, glyph: "BG" },
-  { name: "Image Resizer", url: "https://resize.devsamc.xyz", tagline: "Social, passport and custom sizes, perfectly framed.", hue: 60, glyph: "RS" },
-  { name: "PDF Compressor", url: "https://pdfcompress.devsamc.xyz", tagline: "Shrink PDFs for email and upload limits.", hue: 10, glyph: "PC" },
-  { name: "Word Counter", url: "https://words.devsamc.xyz", tagline: "Words, characters, reading time and keywords.", hue: 235, glyph: "WC" },
-  { name: "Password Generator", url: "https://password.devsamc.xyz", tagline: "Strong passwords and memorable passphrases.", hue: 165, glyph: "PW" },
-  { name: "Photo Inspector", url: "https://photo.devsamc.xyz", tagline: "See where a photo has been and remove its metadata.", hue: 110, glyph: "PI" },
-];
 
 // AdSense for the tools hub only (/tools/*). Keep disabled until approval + slot IDs.
 export const adsense = {
