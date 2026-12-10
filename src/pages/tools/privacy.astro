@@ -34,6 +34,12 @@ import { person, toolsRepo } from "@/data/site";
           </section>
 
           <section>
+            <h2 class="text-xl font-semibold tracking-tight text-fg">Bank Statement Converter Pro waiting list</h2>
+            <p class="mt-3">Pro isn't available yet. If you press "I'd pay for this" on the Bank Statement Converter, your browser sends a random number so you're counted once, and stores the same number on your device. If you also give your email address, it's saved with that number. Nothing else is sent, and never your statements.</p>
+            <p class="mt-3">I use the email only to tell you when Pro launches, and I don't share or sell it. The list is stored in a Cloudflare D1 database. To have your email removed, write to <a href={`mailto:${person.email}`} class="text-fg underline decoration-line-strong underline-offset-4 hover:text-accent">{person.email}</a>.</p>
+          </section>
+
+          <section>
             <h2 class="text-xl font-semibold tracking-tight text-fg">Third-party resources</h2>
             <p class="mt-3">Some tools download code libraries or AI models from third-party CDNs or model hosts when needed. Those providers may receive normal technical request data, such as your IP address. The tool pages explain when this happens. For example, the first time you remove a background, Background Remover downloads its AI engine from <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener" class="text-fg underline decoration-line-strong underline-offset-4 hover:text-accent">jsDelivr</a> and its AI model from <a href="https://huggingface.co/privacy" target="_blank" rel="noopener" class="text-fg underline decoration-line-strong underline-offset-4 hover:text-accent">Hugging Face</a>. Your photos are never sent to either.</p>
           </section>
