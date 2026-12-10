@@ -1,4 +1,16 @@
-import type { GuideSection } from "../guides/types";
+// Long-form content for the articles at /tools/guides/<slug>/.
+// Text fields support two inline marks: **bold** and [link text](/path/ or https://...).
+
+export type GuideSection = {
+  heading: string;
+  paragraphs?: string[];
+  /** Ordered list, rendered after the paragraphs. */
+  steps?: string[];
+  /** Unordered list, rendered after the steps. A title makes the item lead with a bold phrase. */
+  list?: { title?: string; body: string }[];
+  /** Paragraphs rendered after the lists. */
+  after?: string[];
+};
 
 export type Article = {
   slug: string;

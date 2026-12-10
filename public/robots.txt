@@ -2,3 +2,20 @@ User-agent: *
 Allow: /
 
 Sitemap: https://devsamc.xyz/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/bank-statement-converter/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/markdown-reader/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/image-converter/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/pdf-to-image/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/image-compressor/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/pdf-toolkit/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/qr-code-generator/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/qr-code-scanner/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/dev-formatter/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/code-minifier/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/javascript-obfuscator/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/background-remover/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/image-resizer/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/pdf-compressor/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/word-counter/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/password-generator/sitemap.xml
+Sitemap: https://devsamc.xyz/tools/photo-inspector/sitemap.xml
