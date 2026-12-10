@@ -21,7 +21,7 @@ export const hero = {
 };
 
 export const stats = [
-  { value: "4", label: "Live products" },
+  { value: "3", label: "Live products" },
   { value: "3", label: "Client sites shipped" },
   { value: "2025", label: "Co-founded VerityWave" },
   { value: "UI → DNS", label: "Ownership, end to end" },
@@ -64,10 +64,12 @@ export const products: Project[] = [
     name: "VeriPay",
     url: "https://useveripay.com",
     urlLabel: "useveripay.com",
-    image: "/projects/veripay.webp",
+    // Images are cached for a week. Raise ?v= when the screenshot changes.
+    image: "/projects/veripay.webp?v=2",
     role: "Fullstack engineer",
+    period: "Launching soon",
     summary:
-      "A conversational money app for Nigeria. Users send money, pay bills and buy airtime by typing or speaking in English, Pidgin, Hausa, Yoruba or Igbo.",
+      "A conversational money app for Nigeria, launching soon. Send money, pay bills and buy airtime by typing or speaking in English, Pidgin, Hausa, Yoruba or Igbo.",
     highlights: [
       "Split the system so an AI agent understands intent while a deterministic, non-AI state machine handles anything that moves money.",
       "NestJS monorepo with identity, gateway and orchestrator services, a risk engine, bulk transfers and crypto deposits.",
