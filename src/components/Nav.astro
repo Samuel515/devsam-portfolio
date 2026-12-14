@@ -8,6 +8,7 @@ const links = [
   { href: "/?about", label: "About" },
   { href: "/?experience", label: "Experience" },
   { href: "/work-with-me/", label: "Work with me" },
+  { href: "/studio/", label: "Studio" },
 ];
 ---
 
@@ -26,7 +27,7 @@ const links = [
         {
           links.map((l) => (
             <li>
-              <a href={l.href} class="rounded-lg px-3 py-2 text-sm whitespace-nowrap text-muted transition-colors hover:text-fg">
+              <a href={l.href} class="rounded-lg px-2 py-2 text-sm whitespace-nowrap text-muted transition-colors hover:text-fg lg:px-3">
                 {l.label}
               </a>
             </li>
