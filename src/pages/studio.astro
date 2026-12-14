@@ -1,0 +1,260 @@
+---
+import Base from "@/layouts/Base.astro";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import { studio, products, clientWork, person } from "@/data/site";
+import { hubTools } from "@/data/tools-hub";
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: studio.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
+const mailto = `mailto:${studio.email}?subject=${encodeURIComponent(studio.emailSubject)}&body=${encodeURIComponent(studio.emailBody)}`;
+
+const alidu = products.find((p) => p.slug === "alidu")!;
+const nextSites = clientWork.filter((c) => c.stack.some((s) => s.startsWith("Next.js")));
+const proof = [
+  {
+    meta: `${alidu.role} · React, Vite, Supabase`,
+    title: alidu.name,
+    body: "A university platform for integrity and learning, built on the same React, Vite and Supabase stack that Lovable apps use.",
+    href: alidu.url,
+    label: alidu.urlLabel ?? alidu.url,
+    external: true,
+  },
+  {
+    meta: "Built and run by me",
+    title: `${hubTools.length} free browser tools`,
+    body: "Everyday utilities for files and text that run in your browser, right here on this site.",
+    href: "/tools/",
+    label: "devsamc.xyz/tools",
+    external: false,
+  },
+  {
+    meta: "Next.js · Cloudflare",
+    title: "Client websites",
+    body: `Business sites for ${nextSites.map((c) => c.name).join(" and ")}, built and launched end to end.`,
+    href: "/?clients",
+    label: "See client work",
+    external: false,
+  },
+];
+---
+
+<Base
+  title={`${studio.name} · Fix and launch AI-built apps`}
+  description="DevSamC Studio fixes and launches apps built with Lovable, Bolt, Replit and Cursor. Start with a $149 check in 48 hours and get a fixed quote for every fix."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
+  <Nav />
+  <main id="main">
+    <section class="relative overflow-hidden pt-36 pb-16 sm:pt-44 sm:pb-24">
+      <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="glow pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <p class="reveal label"><span class="text-accent">{studio.name}</span> / Fix and launch</p>
+        <h1 class="reveal mt-4 max-w-4xl text-[clamp(2.5rem,7vw,5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance" style="--delay: 60ms">
+          {studio.headline}
+        </h1>
+        <p class="reveal mt-8 max-w-2xl text-lg leading-relaxed text-muted text-pretty sm:text-xl" style="--delay: 120ms">{studio.intro}</p>
+        <div class="reveal mt-10 flex flex-wrap items-center gap-3" style="--delay: 160ms">
+          <a
+            href={mailto}
+            class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-medium text-accent-fg transition-transform hover:-translate-y-0.5"
+          >
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+            Email me about your app
+          </a>
+          <a href="#packages" class="inline-flex items-center gap-2 rounded-xl border border-line-strong px-5 py-3 text-sm font-medium transition-colors hover:bg-hover">
+            See prices
+          </a>
+        </div>
+        <ul class="reveal mt-8 flex flex-wrap gap-2" style="--delay: 200ms" aria-label="Apps I work on">
+          {studio.builders.map((b) => <li class="pill">{b}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="border-t border-line py-20 sm:py-28" aria-labelledby="packages">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <header class="reveal mb-12 max-w-3xl">
+          <p class="label"><span class="text-accent">01</span> / Packages</p>
+          <h2 id="packages" class="mt-4 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">Fixed prices, in US dollars.</h2>
+          <p class="mt-5 text-lg leading-relaxed text-muted text-pretty">
+            Every job starts with the Fix and launch check. You get a ranked fix list and a fixed quote, so you know the full price before any fix starts.
+          </p>
+        </header>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            studio.packages.map((p, i) => (
+              <article class="reveal card flex flex-col p-6" style={`--delay: ${i * 70}ms`}>
+                {p.start && (
+                  <span class="absolute -top-3 left-6 rounded-full border border-line-strong bg-bg px-2.5 py-0.5 font-mono text-[11px] text-accent">Start here</span>
+                )}
+                <h3 class="text-lg font-semibold tracking-tight">{p.name}</h3>
+                <p class="mt-3">
+                  {p.from && <span class="text-sm text-subtle">from </span>}
+                  <span class="text-2xl font-semibold tracking-tight text-accent">{p.price}</span>
+                  {p.unit && <span class="text-sm text-subtle"> {p.unit}</span>}
+                </p>
+                <p class="mt-1 font-mono text-xs text-subtle">{p.time}</p>
+                <p class="mt-4 text-sm leading-relaxed text-muted">{p.summary}</p>
+                <ul class="mt-5 space-y-2 border-t border-line pt-5">
+                  {p.includes.map((x) => (
+                    <li class="flex gap-2.5 text-[13px] leading-relaxed text-subtle">
+                      <span class="mt-[7px] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-auto pt-5 text-xs leading-relaxed text-subtle">
+                  <span class="text-muted">Not included:</span> {p.excludes}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line py-20 sm:py-28" aria-labelledby="checks">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <header class="reveal mb-12 max-w-3xl">
+          <p class="label"><span class="text-accent">02</span> / What I check</p>
+          <h2 id="checks" class="mt-4 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">What a human review covers.</h2>
+          <p class="mt-5 text-lg leading-relaxed text-muted text-pretty">
+            App builders now run automated security scans. I run those too, then check what they miss: how your app behaves for real users.
+          </p>
+        </header>
+        <div class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {
+            studio.checks.map((c, i) => (
+              <div class="reveal bg-bg p-6" style={`--delay: ${(i % 3) * 70}ms`}>
+                <h3 class="text-lg font-semibold tracking-tight">{c.title}</h3>
+                <ul class="mt-4 space-y-2">
+                  {c.items.map((x) => (
+                    <li class="flex gap-2.5 text-sm leading-relaxed text-muted">
+                      <span class="mt-[8px] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line py-20 sm:py-28" aria-labelledby="process">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <header class="reveal mb-12 max-w-3xl">
+          <p class="label"><span class="text-accent">03</span> / How it works</p>
+          <h2 id="process" class="mt-4 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">From stuck to launched.</h2>
+        </header>
+        <ol class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {
+            studio.process.map((p, i) => (
+              <li class="reveal bg-bg p-6" style={`--delay: ${i * 70}ms`}>
+                <span class="font-mono text-xs text-accent">0{i + 1}</span>
+                <h3 class="mt-3 text-lg font-semibold tracking-tight">{p.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="border-t border-line py-20 sm:py-28" aria-labelledby="who">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <header class="reveal mb-12 max-w-3xl">
+          <p class="label"><span class="text-accent">04</span> / Who you work with</p>
+          <h2 id="who" class="mt-4 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">One engineer, from check to launch.</h2>
+          <p class="mt-5 text-lg leading-relaxed text-muted text-pretty">
+            I'm {person.name}, a full-stack engineer in Lagos working in React, TypeScript, Supabase, PostgreSQL and Node.js. {studio.name} is my one-person studio, so
+            the engineer who checks your app is the one who fixes it.
+          </p>
+        </header>
+        <div class="grid gap-5 md:grid-cols-3">
+          {
+            proof.map((p, i) => (
+              <a
+                href={p.href}
+                target={p.external ? "_blank" : undefined}
+                rel={p.external ? "noopener" : undefined}
+                class="reveal card group flex flex-col p-6"
+                style={`--delay: ${i * 70}ms`}
+              >
+                <p class="font-mono text-xs text-subtle">{p.meta}</p>
+                <h3 class="mt-3 text-xl font-semibold tracking-tight">{p.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-muted">{p.body}</p>
+                <span class="mt-auto pt-5 text-sm text-accent">
+                  {p.label} <span class="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line py-20 sm:py-28" aria-labelledby="faq">
+      <div class="mx-auto max-w-3xl px-5 sm:px-8">
+        <header class="reveal mb-10">
+          <p class="label"><span class="text-accent">05</span> / Questions</p>
+          <h2 id="faq" class="mt-4 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">Good to know.</h2>
+        </header>
+        <div class="border-t border-line">
+          {
+            studio.faqs.map((f) => (
+              <details class="reveal group border-b border-line" data-smooth>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-medium tracking-tight [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span class="text-xl leading-none text-subtle transition-transform duration-300 group-[.is-open]:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p class="pb-5 text-sm leading-relaxed text-muted">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden border-t border-line py-24 sm:py-32">
+      <div class="glow pointer-events-none absolute -bottom-60 left-1/2 h-[500px] w-[900px] -translate-x-1/2" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <h2 class="reveal max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance">Is your app stuck before launch?</h2>
+        <p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
+          Send your app's link and what's going wrong. I'll reply within a day with the likely cause and the next step.
+        </p>
+        <div class="reveal mt-10 flex flex-wrap items-center gap-3">
+          <a
+            href={mailto}
+            class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-medium text-accent-fg transition-transform hover:-translate-y-0.5"
+          >
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+            Email me about your app
+          </a>
+          <a href={`mailto:${studio.email}`} class="inline-flex items-center gap-2 rounded-xl border border-line-strong px-5 py-3 text-sm font-medium transition-colors hover:bg-hover">
+            {studio.email}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import { smoothDetails } from "@/scripts/accordion";
+  smoothDetails();
+</script>

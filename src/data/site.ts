@@ -269,6 +269,118 @@ export const hire = {
   ],
 };
 
+// DevSamC Studio (/studio/): fixed-price fixes and launches for apps built with AI app builders.
+// Prices are in US dollars and match the packages sold on freelance platforms.
+export const studio = {
+  name: "DevSamC Studio",
+  email: "samuel@devsamc.xyz",
+  emailSubject: "Fix and launch check",
+  emailBody: "App link:\nBuilt with (Lovable, Bolt, Replit, Cursor or other):\nWhat's going wrong, or what has to work before launch:\n",
+  headline: "Your AI-built app, fixed and launched.",
+  intro:
+    "Built your app with Lovable, Bolt, Replit or Cursor, and now it's stuck? I find what's broken or unsafe, fix it, and get it ready for real users. You deal with the engineer doing the work.",
+  builders: ["Lovable", "Bolt", "Replit", "Cursor", "Supabase"],
+  packages: [
+    {
+      name: "Fix and launch check",
+      price: "$149",
+      from: false,
+      unit: "",
+      time: "48 hours",
+      summary: "A human review of what's broken or unsafe, ending with a ranked fix list and a fixed quote.",
+      includes: [
+        "Data access, secret keys, login, payments and deployment",
+        "Automated scans first, then a human review",
+        "Every problem ranked from critical to low",
+        "A fixed price for each fix",
+      ],
+      excludes: "The fixes, a formal pentest or a compliance audit",
+      start: true,
+    },
+    {
+      name: "Fix",
+      price: "$300",
+      from: true,
+      unit: "",
+      time: "3–5 days",
+      summary: "One agreed problem fixed and tested, such as login, data access rules or payments.",
+      includes: ["One agreed problem, fixed and tested", "A short write-up of what was wrong and what changed", "The same invite-only access as the check"],
+      excludes: "New features, and other problems found on the way, which are quoted separately",
+      start: false,
+    },
+    {
+      name: "Stabilize and launch",
+      price: "$1,200",
+      from: false,
+      unit: "",
+      time: "7–10 days",
+      summary: "Everything from the check fixed, then live on your own domain with alerts and backups.",
+      includes: ["Every fix from the check", "Error alerts and an uptime check", "Backups, with one test restore", "Your own domain and a production deploy", "A handover call"],
+      excludes: "Redesigns, new features and ongoing support",
+      start: false,
+    },
+    {
+      name: "Care plan",
+      price: "$99",
+      from: false,
+      unit: "/ month",
+      time: "Monthly",
+      summary: "Your app watched and kept up to date after launch.",
+      includes: ["Uptime alerts", "A monthly re-check", "Dependency updates", "Up to 2 hours of small fixes"],
+      excludes: "Larger changes, which are quoted",
+      start: false,
+    },
+  ],
+  checks: [
+    { title: "Broken features", items: ["Errors, blank screens and buttons that do nothing", "Flows that work in the preview but fail live"] },
+    { title: "Data access", items: ["Row level security on every table", "Users see and change only their own data", "Private files stay private"] },
+    { title: "Keys and secrets", items: ["No secret keys in browser code", "Any leaked keys found and rotated"] },
+    { title: "Login", items: ["Sign-up can't make anyone an admin", "Email confirmation, password reset and redirects work on your domain"] },
+    { title: "Payments and backend", items: ["Payment webhooks verify their signatures", "Prices are set on the server", "Spending caps on paid APIs such as AI and email"] },
+    { title: "Launch", items: ["Your own domain with HTTPS", "Error alerts, an uptime check and backups"] },
+  ],
+  process: [
+    { title: "Tell me what's wrong", body: "Email your app's link, the tool that built it and what has to work before launch. I reply within a day." },
+    { title: "Invite me", body: "Invite me to your Lovable project, or to your GitHub repo and Supabase project. I never ask for your password." },
+    { title: "Check and quote", body: "Within 48 hours you get a ranked list of what's broken or unsafe, with a fixed price for each fix." },
+    { title: "Fix and launch", body: "I fix what you approve, test it and explain each change. When we're done, you remove my access." },
+  ],
+  faqs: [
+    {
+      q: "Which apps do you work on?",
+      a: "Apps built with Lovable, Bolt, Replit or Cursor, especially React and TypeScript apps on Supabase. If yours is built another way, send the link and I'll tell you honestly whether I'm the right fit.",
+    },
+    {
+      q: "My app builder already scans for security problems. Why pay for a check?",
+      a: "Automated scans catch common problems, and I run them too. They can't replace a human review of how your app behaves for real users: who can see which data, what breaks on your own domain, and what a scan didn't think to test.",
+    },
+    {
+      q: "Do you need my password?",
+      a: "No. You invite me to the Lovable project, or to the GitHub repo and Supabase project, with the least access that works. When the job ends, you remove my access and rotate any keys I saw. I only test what you hire me for.",
+    },
+    {
+      q: "Can you guarantee my app is secure?",
+      a: "No one honestly can. A review lowers your risk, but it can't find every problem. You get a clear record of what I found, what I fixed and what's left.",
+    },
+    {
+      q: "How do I pay?",
+      a: "Prices are in US dollars. You pay 50% before work starts and 50% on delivery, by Payoneer or bank transfer. If you found me on a freelance platform, you pay through that platform instead.",
+    },
+    {
+      q: "Do you use AI tools on my code?",
+      a: "Yes. I use AI-assisted coding tools and keep your secrets and personal data out of them. I review and test every change myself.",
+    },
+    {
+      q: "What happens after delivery?",
+      a: "For 7 days after delivery, I fix any fault in my own work at no charge. After that, the Care plan keeps your app watched and up to date for $99 a month.",
+    },
+    {
+      q: "Where are you, and when do you work?",
+      a: "In Lagos, Nigeria, on West Africa Time (UTC+1). My hours overlap the UK working day and the US East Coast morning.",
+    },
+  ],
+};
+
 export const contact = {
   heading: "Let's build something worth trusting.",
   body: "I'm open to full-time roles, freelance and contract work, and collaborations. I'm also glad to talk with investors about VerityWave and with reviewers about study opportunities.",
