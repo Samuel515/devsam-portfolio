@@ -123,8 +123,8 @@ const jsonLd = {
     <div class="cursor-ring" aria-hidden="true"><span></span></div>
 
     <script>
-      // ---------- Section links: /?about scrolls to #about, then the URL goes back to / ----------
-      const SECTIONS = ["work", "clients", "tools", "about", "experience", "services", "contact"];
+      // ---------- Section links: /?about scrolls to #about, then the URL goes back to the page's own path ----------
+      const SECTIONS = ["work", "clients", "tools", "about", "experience", "services", "contact", "packages"];
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const sectionFromSearch = (search: string) => {
@@ -156,7 +156,7 @@ const jsonLd = {
       const goTo = (id: string, smooth: boolean) => {
         const el = document.getElementById(id);
         if (!el) return;
-        history.replaceState(history.state, "", `/?${id}`);
+        history.replaceState(history.state, "", `${location.pathname}?${id}`);
         el.scrollIntoView({ behavior: smooth && !reduceMotion ? "smooth" : "instant", block: "start" });
         clearWhenReached(el);
       };
