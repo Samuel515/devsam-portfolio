@@ -388,17 +388,5 @@ export const contact = {
 
 export const toolsRepo = "https://github.com/Samuel515/devsam-tools";
 
-// AdSense for the tools hub only (/tools/*). Keep disabled until approval + slot IDs.
-export const adsense = {
-  publisherId: "pub-7349479508743936",
-  enabled: false,
-  slots: {
-    hubTop: "",
-    hubMid: "",
-  },
-  get client() {
-    return `ca-${this.publisherId}`;
-  },
-};
-
-export const hubAdsEnabled = () => adsense.enabled && adsense.publisherId.trim().length > 0;
+/** The free browser tools, built from the devsam-tools repo. */
+export const toolsSite = "https://devsamtools.com";

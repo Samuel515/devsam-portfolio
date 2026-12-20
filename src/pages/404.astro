@@ -3,6 +3,7 @@ import Base from "@/layouts/Base.astro";
 import Nav from "@/components/Nav.astro";
 import Footer from "@/components/Footer.astro";
 import { hubTools as tools } from "@/data/tools-hub";
+import { toolsSite } from "@/data/site";
 
 const suggestions = [
   { href: "/?work", label: "Products I lead" },
@@ -46,7 +47,7 @@ const suggestions = [
           {
             tools.map((t) => (
               <li>
-                <a href={`/tools/${t.slug}/`} class="pill transition-colors hover:border-line-strong hover:text-fg">
+                <a href={`${toolsSite}/${t.slug}/`} class="pill transition-colors hover:border-line-strong hover:text-fg">
                   {t.name}
                 </a>
               </li>

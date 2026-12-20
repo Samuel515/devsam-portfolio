@@ -1,0 +1,51 @@
+---
+import ProsePage from "@/components/ProsePage.astro";
+import { person, toolsSite } from "@/data/site";
+---
+
+<ProsePage
+  title="Privacy Policy · devsamc.xyz"
+  description="Privacy policy for devsamc.xyz, Samuel Ogbodo's portfolio: Cloudflare hosting and cookie-free visit counts, nothing else."
+  label="Privacy"
+  heading="Privacy policy"
+  updated="20 December 2026"
+>
+  <section>
+    <h2>The short version</h2>
+    <p>
+      This site is my portfolio. It has no accounts, no forms and no ads, and it doesn't use cookies. If you email or message me, I
+      use what you send only to reply.
+    </p>
+  </section>
+
+  <section>
+    <h2>Hosting</h2>
+    <p>
+      The site is hosted on Cloudflare. Like any web host, Cloudflare may process basic technical data, such as IP addresses, to serve
+      pages and protect against abuse. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Analytics</h2>
+    <p>
+      I use <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> to count
+      visits and see how fast pages load. It records the page address, the site you came from, your country, browser, operating system
+      and device type, and page loading times. I see totals, not individual visitors. Cloudflare says it does this without cookies or
+      local storage, and without fingerprinting visitors.
+    </p>
+  </section>
+
+  <section>
+    <h2>The free tools</h2>
+    <p>
+      My free browser tools live on a separate site, devsamtools.com, which has its own
+      <a href={`${toolsSite}/privacy/`}>privacy policy</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions about privacy? Email <a href={`mailto:${person.email}`}>{person.email}</a>.</p>
+  </section>
+</ProsePage>
