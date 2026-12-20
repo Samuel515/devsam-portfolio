@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 const site = "https://devsamc.xyz";
 
@@ -30,9 +30,39 @@ function sitemapXml() {
   };
 }
 
+/**
+ * Makes every link to devsamtools.com open in a new tab, so visitors keep the portfolio open.
+ * Done on the built HTML so no link can be missed.
+ * @returns {import("astro").AstroIntegration}
+ */
+function toolsLinksNewTab() {
+  const anchor = /<a\b[^>]*\bhref="https:\/\/devsamtools\.com[^"]*"[^>]*>/g;
+  return {
+    name: "tools-links-new-tab",
+    hooks: {
+      "astro:build:done": async ({ dir, logger }) => {
+        const out = fileURLToPath(dir);
+        let count = 0;
+        for (const file of await readdir(out, { recursive: true })) {
+          if (!file.endsWith(".html")) continue;
+          const path = `${out}/${file}`;
+          const html = await readFile(path, "utf8");
+          const next = html.replace(anchor, (tag) => {
+            count++;
+            let t = tag.replace(/\s(target|rel)="[^"]*"/g, "");
+            return t.replace(/^<a\b/, '<a target="_blank" rel="noopener"');
+          });
+          if (next !== html) await writeFile(path, next);
+        }
+        logger.info(`${count} devsamtools.com links open in a new tab`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site,
-  integrations: [react(), sitemap(), sitemapXml()],
+  integrations: [react(), sitemap(), sitemapXml(), toolsLinksNewTab()],
   vite: { plugins: [tailwindcss()] },
   build: { inlineStylesheets: "auto" },
 });
