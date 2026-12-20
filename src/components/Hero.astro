@@ -1,5 +1,5 @@
 ---
-import { hero, person, stats } from "@/data/site";
+import { hero, person, stats, toolsSite } from "@/data/site";
 ---
 
 <section id="top" class="relative overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-28">
@@ -46,7 +46,7 @@ import { hero, person, stats } from "@/data/site";
         Start a conversation
       </a>
       <a
-        href="/tools/"
+        href={`${toolsSite}/`}
         class="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium text-muted transition-colors hover:bg-hover hover:text-fg"
       >
         Free browser tools

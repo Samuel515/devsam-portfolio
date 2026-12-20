@@ -1,4 +1,4 @@
-// The free browser tools. Each one lives at /tools/<slug>/ and is built and deployed from the devsam-tools repo.
+// The free browser tools, listed on the home page. Each one lives at devsamtools.com/<slug>/ and is built and deployed from the devsam-tools repo.
 // Slugs must match `path` in its packages/ui/src/tools.ts. Hues match each tool's accent colour.
 
 export type HubTool = {
