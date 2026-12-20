@@ -1,0 +1,31 @@
+// Redirects the old tool addresses on devsamc.xyz to devsamtools.com. See redirects/worker.ts.
+// Deploy with: npx wrangler deploy --config redirects/wrangler.jsonc
+// The old per-tool Workers hold these subdomains and /tools/ routes; delete them first.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "devsam-redirects",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "devsamc.xyz/tools", "zone_name": "devsamc.xyz" },
+    { "pattern": "devsamc.xyz/tools/*", "zone_name": "devsamc.xyz" },
+    { "pattern": "devsamc.xyz/terms", "zone_name": "devsamc.xyz" },
+    { "pattern": "devsamc.xyz/terms/", "zone_name": "devsamc.xyz" },
+    { "pattern": "md.devsamc.xyz", "custom_domain": true },
+    { "pattern": "image.devsamc.xyz", "custom_domain": true },
+    { "pattern": "pdf2img.devsamc.xyz", "custom_domain": true },
+    { "pattern": "compress.devsamc.xyz", "custom_domain": true },
+    { "pattern": "pdf.devsamc.xyz", "custom_domain": true },
+    { "pattern": "qr.devsamc.xyz", "custom_domain": true },
+    { "pattern": "qrscan.devsamc.xyz", "custom_domain": true },
+    { "pattern": "dev.devsamc.xyz", "custom_domain": true },
+    { "pattern": "minify.devsamc.xyz", "custom_domain": true },
+    { "pattern": "obfuscate.devsamc.xyz", "custom_domain": true },
+    { "pattern": "bg.devsamc.xyz", "custom_domain": true },
+    { "pattern": "resize.devsamc.xyz", "custom_domain": true },
+    { "pattern": "pdfcompress.devsamc.xyz", "custom_domain": true },
+    { "pattern": "words.devsamc.xyz", "custom_domain": true },
+    { "pattern": "password.devsamc.xyz", "custom_domain": true },
+    { "pattern": "photo.devsamc.xyz", "custom_domain": true }
+  ]
+}
