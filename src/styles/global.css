@@ -2,42 +2,21 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 /* ---------- Design tokens ---------- */
-:root,
-[data-theme="dark"] {
+:root {
   color-scheme: dark;
-  --bg: oklch(0.145 0.004 160);
-  --bg-elev: oklch(0.18 0.005 160);
-  --bg-hover: oklch(0.21 0.006 160);
-  --line: oklch(1 0 0 / 0.08);
-  --line-strong: oklch(1 0 0 / 0.16);
-  --fg: oklch(0.96 0.004 160);
-  --fg-muted: oklch(0.72 0.01 160);
-  --fg-subtle: oklch(0.56 0.01 160);
-  --accent: oklch(0.86 0.17 162);
-  --accent-fg: oklch(0.2 0.04 162);
-  --accent-soft: oklch(0.86 0.17 162 / 0.12);
-  --grid: oklch(1 0 0 / 0.035);
-  --shadow: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 20px 50px -20px oklch(0 0 0 / 0.6);
-}
-
-[data-theme="light"] {
-  color-scheme: light;
-  --bg: oklch(0.985 0.002 160);
-  --bg-elev: oklch(1 0 0);
-  --bg-hover: oklch(0.96 0.004 160);
-  --line: oklch(0.2 0.01 160 / 0.1);
-  --line-strong: oklch(0.2 0.01 160 / 0.18);
-  --fg: oklch(0.18 0.01 160);
-  --fg-muted: oklch(0.42 0.012 160);
-  --fg-subtle: oklch(0.55 0.012 160);
-  --accent: oklch(0.56 0.14 162);
-  --accent-fg: oklch(0.99 0.01 162);
-  --accent-soft: oklch(0.56 0.14 162 / 0.1);
-  --grid: oklch(0.2 0.01 160 / 0.045);
-  --shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 20px 40px -24px oklch(0 0 0 / 0.18);
+  --bg: #060606;
+  --bg-elev: #101010;
+  --bg-hover: #1a1a1a;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.22);
+  --rail: rgb(255 255 255 / 0.07);
+  --fg: #fff;
+  --fg-muted: #b5b3b1;
+  --fg-subtle: #8f8c8a;
+  --accent: #ff4d1f;
+  --accent-fg: #120400;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme inline {
@@ -53,7 +32,6 @@
   --color-subtle: var(--fg-subtle);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
-  --color-accent-soft: var(--accent-soft);
 }
 
 /* ---------- Base ---------- */
@@ -64,26 +42,8 @@ html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 1rem;
 }
-/* Pause colour transitions while the theme switches, so the reveal circle stays crisp.
-   The toggle's own icons keep animating. */
-html.theme-switching *:not(.theme-icon),
-html.theme-switching *::before,
-html.theme-switching *::after {
-  transition: none !important;
-}
-
-/* Theme reveal (see Nav.astro): the new theme grows out of the toggle as a circle.
-   Turn off the browser's default cross-fade so the old page doesn't flash. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2; }
-
 /* ---------- Scrollbar ---------- */
 html {
   scrollbar-width: thin;
@@ -97,57 +57,6 @@ html {
 ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-/* ---------- Custom cursor (desktop with a mouse only, set up in Base.astro) ---------- */
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 200;
-  pointer-events: none;
-  border-radius: 999px;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  background: var(--accent);
-}
-.cursor-ring {
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
-  border: 1px solid var(--accent);
-}
-.cursor-ring > span {
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  transition: transform 0.25s cubic-bezier(0.33, 1, 0.68, 1), background-color 0.25s ease;
-}
-.cursor-ring.is-hover > span {
-  transform: scale(1.55);
-  background: var(--accent-soft);
-}
-html.cursor-ready .cursor-dot,
-html.cursor-ready .cursor-ring { opacity: 1; }
-html.cursor-ready.cursor-out .cursor-dot,
-html.cursor-ready.cursor-out .cursor-ring { opacity: 0; }
-html.cursor-ready,
-html.cursor-ready * { cursor: none !important; }
-
-/* ---------- Theme toggle icons ---------- */
-.theme-icon {
-  position: absolute;
-  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.55s cubic-bezier(0.65, 0, 0.35, 1);
-}
-[data-theme="dark"] .theme-icon--moon,
-[data-theme="light"] .theme-icon--sun {
-  opacity: 0;
-  transform: rotate(-90deg) scale(0.4);
-}
 ::selection {
   background: var(--accent);
   color: var(--accent-fg);
@@ -158,95 +67,161 @@ html.cursor-ready * { cursor: none !important; }
   border-radius: 6px;
 }
 
-/* Faint engineering grid that fades out toward the bottom of the hero. */
-.bg-grid {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 75%);
-}
-.glow {
-  background: radial-gradient(closest-side, var(--accent-soft), transparent);
-}
+/* Layered so utilities can override. */
+@layer components {
+  /* Vertical rails behind the page. */
+  .rails {
+    background-image: repeating-linear-gradient(90deg, var(--rail) 0 1px, transparent 1px calc(100% / 7));
+    mask-image: linear-gradient(black 70%, transparent);
+  }
 
-/* Section label, e.g. "01 / Products". */
-.label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-subtle);
-}
+  /* ---------- Type ---------- */
+  .label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--fg-subtle);
+  }
+  .page-title,
+  .section-title {
+    font-weight: 750;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  .page-title { font-size: clamp(2.75rem, 7.5vw, 6rem); }
+  .section-title { font-size: clamp(2.75rem, 7vw, 5.5rem); }
 
-/* Card with a spotlight that follows the cursor (set by script in Base layout). */
-.card {
-  position: relative;
-  background: var(--bg-elev);
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  box-shadow: var(--shadow);
-  transition: border-color 0.3s ease, transform 0.3s ease;
-}
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 40%);
-}
-.card:hover {
-  border-color: var(--line-strong);
-}
-.card:hover::before {
-  opacity: 1;
-}
+  /* The slash from the S/ mark. Decorative, so it stays out of the accessible name. */
+  .slash::after {
+    content: "/" / "";
+    color: var(--accent);
+    margin-left: 0.04em;
+  }
 
-/* Browser-window frame around project screenshots. */
-.frame {
-  border: 1px solid var(--line);
-  border-radius: 0.875rem;
-  overflow: hidden;
-  background: var(--bg);
-}
-.frame img {
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.group:hover .frame img {
-  transform: scale(1.025);
-}
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--bg-elev);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .btn:hover { background: var(--bg-hover); border-color: rgb(255 255 255 / 0.4); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  .btn-primary:hover { background: #fff; border-color: #fff; }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.25rem 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--fg-muted);
-  white-space: nowrap;
-}
+  /* Round arrow in the corner of linked cards. */
+  .go {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+  .group:hover .go { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.3s ease;
-}
-.link-underline:hover {
-  background-size: 100% 1px;
+  /* ---------- Cards ---------- */
+  .card {
+    position: relative;
+    background: linear-gradient(160deg, #161616, #0b0b0b 55%);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    transition: border-color 0.3s ease;
+  }
+  .card:hover { border-color: var(--line-strong); }
+
+  /* Tilted project screenshot that sinks into the card. */
+  .stage {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    perspective: 1600px;
+    background: radial-gradient(90% 80% at 70% 0%, #2b2724, #0e0d0d 75%);
+  }
+  .stage img {
+    border-radius: 0.75rem;
+    outline: 1px solid rgb(255 255 255 / 0.18);
+    box-shadow: 0 0 0 7px #050505, 0 0 0 8px rgb(255 255 255 / 0.16), 0 40px 60px rgb(0 0 0 / 0.6);
+    transform: rotateX(16deg) rotateY(var(--ry, -14deg)) rotateZ(var(--rz, 4deg));
+    filter: brightness(0.86);
+    transition: transform 0.9s var(--ease-out), filter 0.5s ease;
+  }
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent 55%, #0d0d0d);
+  }
+  .group:hover .stage img {
+    transform: rotateX(6deg) rotateY(calc(var(--ry, -14deg) / 3)) rotateZ(calc(var(--rz, 4deg) / 3));
+    filter: none;
+  }
+
+  /* Frosted menu. The backdrop is dimmed so text stays readable over light screenshots. */
+  .glass {
+    background: rgb(6 6 6 / 0.55);
+    backdrop-filter: blur(14px) saturate(1.5) brightness(0.6);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    transition: background-color 0.25s ease;
+  }
+  .glass:has([aria-expanded="true"]) { background: rgb(6 6 6 / 0.88); }
+
+  /* Page blurs out towards the bottom of the screen. */
+  .edge-blur {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    height: 5rem;
+    pointer-events: none;
+  }
+  .edge-blur i {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(1px);
+    mask-image: linear-gradient(transparent, #000 40%);
+  }
+  .edge-blur i:nth-child(2) { backdrop-filter: blur(4px); mask-image: linear-gradient(transparent 35%, #000 75%); }
+  .edge-blur i:nth-child(3) { backdrop-filter: blur(12px); mask-image: linear-gradient(transparent 65%, #000); }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass { background: var(--bg); backdrop-filter: none; }
+    .edge-blur { display: none; }
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--fg-muted);
+    white-space: nowrap;
+  }
+
 }
 
 /* ---------- Motion ---------- */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
   transition-delay: var(--delay, 0ms);
 }
 .reveal.in {
@@ -258,21 +233,8 @@ html.cursor-ready * { cursor: none !important; }
   transform: none;
 }
 
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); }
-  50% { box-shadow: 0 0 0 6px transparent; }
-}
-.status-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--accent);
-  animation: pulse-dot 2.4s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .status-dot { animation: none; }
-  .group:hover .frame img { transform: none; }
+  .stage img { transition: none; }
 }

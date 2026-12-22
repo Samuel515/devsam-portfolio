@@ -1,38 +1,73 @@
-// Generates the social share card (public/og.png) and Apple touch icon.
+// Generates the share card, Apple touch icon and favicons in public/.
 // Usage: npm run brand
+import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const bg = "#0b0f0d";
-const accent = "#5ef0b0";
+const bg = "#060606";
+const accent = "#ff4d1f";
+const font = "Segoe UI, Helvetica, Arial, sans-serif";
 
+// S/ mark on a 64px grid. The S is an outlined path so it looks the same without the font.
+const mark = (radius) => `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="${bg}"/><path d="M34 22.5C32 18.5 28.5 17 24.5 17c-5.5 0-9.5 2.8-9.5 7.2 0 9.8 19.5 5.3 19.5 15.3 0 4.7-4.2 7.5-10 7.5-5 0-8.8-2-10.5-6.5" fill="none" stroke="#fff" stroke-width="6.5"/><path d="M49 12h7L45 52h-7z" fill="${accent}"/></svg>`.trim();
+
+const lines = Array.from({ length: 7 }, (_, i) => `<path d="M${i * 200 + 80} 0V630" stroke="#fff" stroke-opacity="0.08"/>`).join("");
 const og = `
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <text x="72" y="300" font-family="${font}" font-size="138" font-weight="700" letter-spacing="-7" fill="#fff">Samuel</text>
+  <text x="72" y="424" font-family="${font}" font-size="138" font-weight="700" letter-spacing="-7" fill="#fff">Ogbodo<tspan fill="${accent}" dx="6">/</tspan></text>
+  <text x="78" y="500" font-family="${font}" font-size="32" font-weight="600" fill="#fff">Fullstack Software Engineer</text>
+  <text x="78" y="544" font-family="${font}" font-size="28" fill="#b5b3b1">Co-Founder &amp; CTO, VerityWave</text>
+</svg>`;
+
+// Portrait fades out at the left and bottom, into the page black.
+const size = { width: 700, height: 630 };
+const fade = `
+<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}">
   <defs>
-    <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
-    </pattern>
-    <radialGradient id="glow" cx="0.85" cy="0" r="0.8">
-      <stop offset="0" stop-color="${accent}" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="x"><stop offset="0" stop-opacity="0"/><stop offset="0.25"/><stop offset="0.85"/><stop offset="1" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="${bg}"/>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect x="80" y="80" width="64" height="64" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.18"/>
-  <text x="112" y="122" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="26" font-weight="700" fill="${accent}">S/</text>
-  <text x="80" y="330" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-3" fill="#f2f5f3">Samuel Ogbodo</text>
-  <text x="80" y="400" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#a9b3ae">Fullstack Software Engineer · Co-Founder &amp; CTO, VerityWave</text>
-  <circle cx="88" cy="532" r="7" fill="${accent}"/>
-  <text x="108" y="541" font-family="Consolas, Menlo, monospace" font-size="26" fill="#8a948f">devsamc.xyz</text>
+  <rect width="100%" height="100%" fill="url(#x)"/>
 </svg>`;
+const portrait = await sharp("src/assets/samuel-ogbodo.jpeg")
+  .extract({ left: 90, top: 130, width: 778, height: 700 })
+  .resize(size)
+  .linear(1.12, -14)
+  .ensureAlpha()
+  .composite([{ input: Buffer.from(fade), blend: "dest-in" }])
+  .png()
+  .toBuffer();
 
-const icon = `
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
-  <rect width="180" height="180" fill="${bg}"/>
-  <text x="90" y="116" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="78" font-weight="700" fill="${accent}">S/</text>
-</svg>`;
+await sharp({ create: { width: 1200, height: 630, channels: 3, background: bg } })
+  .composite([
+    { input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">${lines}</svg>`) },
+    { input: portrait, left: 500, top: 0 },
+    { input: Buffer.from(og) },
+  ])
+  .png()
+  .toFile("public/og.png");
 
-await sharp(Buffer.from(og)).png().toFile("public/og.png");
-await sharp(Buffer.from(icon)).png().toFile("public/apple-touch-icon.png");
-console.log("wrote public/og.png and public/apple-touch-icon.png");
+const png = (px, radius = 14) => sharp(Buffer.from(mark(radius)), { density: 72 * (px / 32) }).resize(px, px).png().toBuffer();
+
+// ICO container around one 48px PNG.
+const ico = async () => {
+  const img = await png(48);
+  const head = Buffer.alloc(22);
+  head.writeUInt16LE(1, 2);
+  head.writeUInt16LE(1, 4);
+  head.writeUInt8(48, 6);
+  head.writeUInt8(48, 7);
+  head.writeUInt16LE(1, 10);
+  head.writeUInt16LE(32, 12);
+  head.writeUInt32LE(img.length, 14);
+  head.writeUInt32LE(22, 18);
+  return Buffer.concat([head, img]);
+};
+
+await Promise.all([
+  writeFile("public/favicon.svg", `${mark(14)}\n`),
+  writeFile("public/favicon.ico", await ico()),
+  writeFile("public/favicon-96x96.png", await png(96)),
+  writeFile("public/apple-touch-icon.png", await png(180, 0)),
+]);
+console.log("wrote og.png, apple-touch-icon.png and favicons");

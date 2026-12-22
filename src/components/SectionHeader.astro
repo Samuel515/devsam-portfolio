@@ -1,15 +1,14 @@
 ---
 interface Props {
-  index: string;
-  label: string;
   title: string;
   intro?: string;
+  /** Section id for aria-labelledby. */
+  id?: string;
 }
-const { index, label, title, intro } = Astro.props;
+const { title, intro, id } = Astro.props;
 ---
 
-<header class="reveal mb-12 max-w-3xl sm:mb-16">
-  <p class="label"><span class="text-accent">{index}</span> / {label}</p>
-  <h2 class="mt-4 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">{title}</h2>
-  {intro && <p class="mt-5 text-lg leading-relaxed text-muted text-pretty">{intro}</p>}
+<header class="reveal mb-12 grid gap-6 sm:mb-16 lg:grid-cols-12 lg:items-end">
+  <h2 id={id} class="section-title lg:col-span-7"><span class="slash">{title}</span></h2>
+  {intro && <p class="max-w-xl text-lg leading-relaxed font-medium text-muted text-pretty lg:col-span-5">{intro}</p>}
 </header>

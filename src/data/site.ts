@@ -240,7 +240,7 @@ export const hire = {
       price: "₦500,000",
       time: "1–3 weeks",
       summary: "Take orders, answer questions and send reminders automatically, including with AI chat.",
-      includes: ["WhatsApp ordering and support flows", "AI assistant trained on your business", "Connects to your website and payments", "From the engineer behind VeriPay and Nexus Botix"],
+      includes: ["WhatsApp ordering and support flows", "AI assistant trained on your business", "Connects to your website and payments", "From an engineer on VeriPay and Nexus Botix"],
       featured: false,
     },
     {

@@ -5,7 +5,7 @@ Source for [devsamc.xyz](https://devsamc.xyz).
 ## Stack
 
 - Astro 7, static output
-- Tailwind CSS v4, dark/light themes
+- Tailwind CSS v4, dark only
 - Geist and Geist Mono via Fontsource
 - Cloudflare Workers (static assets)
 
@@ -24,14 +24,13 @@ Content lives in `src/data/site.ts`. The tools index is in `src/data/tools-hub.t
 
 ```sh
 npm run screenshots  # project screenshots from the live sites (uses Edge)
-npm run brand        # og.png and apple-touch-icon.png
+npm run brand        # share card, touch icon and favicons
 ```
 
 ## Notes
 
 - Section links use a query (`/?about`) rather than a hash. `Base.astro` scrolls to the section and clears the query once it's reached.
-- The theme is applied by an inline script before first paint. Switching uses the View Transitions API, with an instant fallback.
-- The custom cursor is mouse-only and off with `prefers-reduced-motion`.
+- The hero screen is `src/assets/verityscan-review-queue.png`, captured from the review queue on veritywave.com. The portrait in About is also cropped into the share card by `scripts/brand.mjs`.
 
 ## Deploy
 
