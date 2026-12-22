@@ -1,82 +1,84 @@
 ---
-import { hero, person, stats, toolsSite } from "@/data/site";
+import { Image } from "astro:assets";
+import Arrow from "./Arrow.astro";
+import reviewQueue from "@/assets/verityscan-review-queue.png";
+import { hero, person, products, stats } from "@/data/site";
+
+const [first, last] = person.name.split(" ");
+const verityWave = products.find((p) => p.slug === "veritywave")!;
 ---
 
-<section id="top" class="relative overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-28">
-  <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="glow pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2" aria-hidden="true"></div>
+<section id="top" class="relative overflow-hidden">
+  <div class="rails pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-  <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="reveal flex flex-wrap items-center gap-3">
-      <span class="inline-flex items-center gap-2 rounded-full border border-line bg-elev/60 px-3 py-1.5 text-xs text-muted backdrop-blur">
-        <span class="status-dot" aria-hidden="true"></span>
-        Available for new work
-      </span>
-      <span class="font-mono text-xs text-subtle">
-        {person.location} · <time id="local-time" data-tz={person.timezone}>WAT</time>
-      </span>
+  <div class="relative mx-auto flex max-w-7xl flex-col px-5 pt-32 sm:px-8 lg:min-h-[min(100svh,60rem)] lg:justify-end lg:pt-40">
+    <div class="relative z-10 pb-12 lg:w-fit lg:pb-20">
+      <p class="label text-muted">{hero.eyebrow}</p>
+      <h1 class="mt-4 text-[clamp(4rem,11.5vw,10rem)] leading-[0.84] font-[750] tracking-[-0.055em]">
+        {first}{" "}<br /><span class="slash">{last}</span>
+      </h1>
+      <p class="mt-10 max-w-xl text-2xl leading-snug font-semibold tracking-[-0.02em]">{hero.headline.join(" ")}</p>
+      <p class="mt-3 max-w-md leading-relaxed font-medium text-muted text-pretty xl:max-w-lg">{hero.intro}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="/?work" class="btn btn-primary">See my work <Arrow dir="down" /></a>
+        <a href="/?contact" class="btn">Get in touch</a>
+      </div>
     </div>
 
-    <p class="reveal label mt-10" style="--delay: 60ms">{hero.eyebrow}</p>
-
-    <h1
-      class="reveal mt-4 max-w-4xl text-[clamp(2.75rem,8vw,6rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-balance"
-      style="--delay: 120ms"
-    >
-      {hero.headline[0]}<br />
-      <span class="text-muted">{hero.headline[1]}</span>
-    </h1>
-
-    <p class="reveal mt-8 max-w-2xl text-lg leading-relaxed text-muted text-pretty sm:text-xl" style="--delay: 200ms">
-      {hero.intro}
-    </p>
-
-    <div class="reveal mt-10 flex flex-wrap items-center gap-3" style="--delay: 260ms">
-      <a
-        href="/?work"
-        class="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-medium text-accent-fg transition-transform hover:-translate-y-0.5"
-      >
-        See my work
-        <svg class="size-4 transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>
-      </a>
-      <a
-        href="/?contact"
-        class="inline-flex items-center gap-2 rounded-xl border border-line-strong px-5 py-3 text-sm font-medium transition-colors hover:bg-hover"
-      >
-        Start a conversation
-      </a>
-      <a
-        href={`${toolsSite}/`}
-        class="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium text-muted transition-colors hover:bg-hover hover:text-fg"
-      >
-        Free browser tools
-        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-      </a>
-    </div>
-
-    <dl class="reveal mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4" style="--delay: 320ms">
-      {
-        stats.map((s) => (
-          <div class="bg-bg px-5 py-6">
-            <dt class="label">{s.label}</dt>
-            <dd class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{s.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
+    <a href={verityWave.url} target="_blank" rel="noopener" class="screen" aria-label={`Visit ${verityWave.name} (opens in a new tab)`}>
+      <Image src={reviewQueue} alt="" widths={[720, 1120, 1680, 2240]} sizes="(min-width: 64rem) 70rem, 45rem" loading="eager" fetchpriority="high" />
+    </a>
   </div>
+
+  <dl class="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 border-t border-line px-5 py-10 sm:px-8 lg:grid-cols-4">
+    {
+      stats.map((s) => (
+        <div class="flex flex-col-reverse justify-end gap-1">
+          <dt class="text-sm font-medium text-muted">{s.label}</dt>
+          <dd class="text-3xl font-bold tracking-[-0.03em]">{s.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
 </section>
 
-<script>
-  const el = document.getElementById("local-time");
-  if (el) {
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: el.dataset.tz,
-    });
-    const tick = () => (el.textContent = `${fmt.format(new Date())} WAT`);
-    tick();
-    setInterval(tick, 30_000);
+<style>
+  .screen {
+    display: block;
+    width: 45rem;
+    margin: 0.5rem 0 3.5rem;
+    border-radius: 1rem;
+    transform: perspective(1600px) rotateY(-14deg) rotateX(5deg) rotateZ(1deg);
+    transform-origin: left center;
+    transition: transform 0.7s var(--ease-out);
+    animation: arrive 0.9s var(--ease-out) backwards;
   }
-</script>
+  .screen :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+    outline: 1px solid rgb(255 255 255 / 0.2);
+    box-shadow: 0 0 0 8px #050505, 0 0 0 9px rgb(255 255 255 / 0.16), 0 50px 110px #000;
+  }
+
+  @media (min-width: 64rem) {
+    .screen {
+      position: absolute;
+      top: 24%;
+      left: 58%;
+      width: 70rem;
+      margin: 0;
+      transform: perspective(2200px) rotateY(-22deg) rotateX(7deg) rotateZ(2deg);
+    }
+    .screen:is(:hover, :focus-visible) {
+      transform: perspective(2200px) rotateY(-14deg) rotateX(4deg) rotateZ(1deg);
+    }
+  }
+  @keyframes arrive {
+    from { opacity: 0; translate: 5rem 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .screen { animation: none; transition: none; }
+  }
+</style>

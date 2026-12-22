@@ -62,6 +62,8 @@ function toolsLinksNewTab() {
 
 export default defineConfig({
   site,
+  // The default drops line breaks between text and links.
+  compressHTML: true,
   integrations: [react(), sitemap(), sitemapXml(), toolsLinksNewTab()],
   vite: { plugins: [tailwindcss()] },
   build: { inlineStylesheets: "auto" },

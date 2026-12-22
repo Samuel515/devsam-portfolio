@@ -1,51 +1,36 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
+import Arrow from "./Arrow.astro";
 import { toolsRepo, toolsSite } from "@/data/site";
 import { hubTools as tools } from "@/data/tools-hub";
 ---
 
-<section id="tools" class="border-t border-line py-24 sm:py-32">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+<section id="tools" class="py-24 sm:py-36">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <SectionHeader
-      index="03"
-      label="Open-source tools"
-      title="Free tools that never see your files."
-      intro="Everyday utilities I built and maintain. Everything runs in the browser with WebAssembly and Web Workers, so nothing is uploaded and there's no server to run."
+      title="Tools"
+      intro="Free, open-source utilities I built and maintain. Everything runs in the browser with WebAssembly and Web Workers, so they never see your files."
     />
 
-    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="reveal grid gap-x-8 border-t border-line-strong sm:grid-cols-2 lg:grid-cols-3">
       {
-        tools.map((t, i) => (
-          <li class="reveal" style={`--delay: ${(i % 3) * 60}ms`}>
-            <a href={`${toolsSite}/${t.slug}/`} class="card group flex h-full items-start gap-4 p-5">
-              <span
-                class="grid size-10 shrink-0 place-items-center rounded-xl font-mono text-[11px] font-bold"
-                style={`background: oklch(0.8 0.15 ${t.hue} / 0.14); color: oklch(0.72 0.16 ${t.hue}); box-shadow: inset 0 0 0 1px oklch(0.8 0.15 ${t.hue} / 0.3);`}
-                aria-hidden="true"
-              >
-                {t.glyph}
+        tools.map((t) => (
+          <li class="border-b border-line">
+            <a href={`${toolsSite}/${t.slug}/`} class="group flex h-full items-start justify-between gap-4 py-6">
+              <span>
+                <span class="block text-lg font-bold tracking-[-0.02em] transition-colors group-hover:text-accent">{t.name}</span>
+                <span class="mt-1 block text-[0.9375rem] leading-relaxed text-muted">{t.tagline}</span>
               </span>
-              <span class="min-w-0">
-                <span class="flex items-center gap-1.5 font-medium tracking-tight">
-                  {t.name}
-                  <svg class="size-3.5 text-subtle transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </span>
-                <span class="mt-1 block text-sm leading-relaxed text-muted">{t.tagline}</span>
-                <span class="mt-2 block font-mono text-[11px] text-subtle">devsamtools.com/{t.slug}</span>
-              </span>
+              <Arrow dir="out" class="mt-1.5 size-4 shrink-0 text-subtle transition group-hover:translate-x-1 group-hover:text-accent" />
             </a>
           </li>
         ))
       }
     </ul>
 
-    <p class="reveal mt-8 text-sm text-muted">
-      <a href={`${toolsSite}/`} class="link-underline text-fg">Browse all tools and guides</a>
-      <span aria-hidden="true" class="mx-2 text-subtle">·</span>
-      All MIT licensed.{" "}
-      <a href={toolsRepo} target="_blank" rel="noopener" class="link-underline text-fg">View the source on GitHub</a>
-    </p>
+    <div class="reveal mt-10 flex flex-wrap gap-3">
+      <a href={`${toolsSite}/`} class="btn">All tools and guides <Arrow dir="out" /></a>
+      <a href={toolsRepo} target="_blank" rel="noopener" class="btn">Source on GitHub <Arrow dir="out" /></a>
+    </div>
   </div>
 </section>

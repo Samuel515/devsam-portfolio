@@ -1,15 +1,15 @@
 ---
 import type { Project } from "@/data/site";
+import Arrow from "./Arrow.astro";
 
 interface Props {
   project: Project;
-  index: number;
 }
-const { project: p, index } = Astro.props;
+const { project: p } = Astro.props;
 ---
 
-<article class="reveal card group flex flex-col p-3" style={`--delay: ${index * 80}ms`}>
-  <a href={p.url} target="_blank" rel="noopener" class="frame block" aria-label={`Visit ${p.name} (opens in a new tab)`}>
+<article class="reveal card group grid overflow-hidden md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+  <a href={p.url} target="_blank" rel="noopener" class="stage aspect-[16/10] md:aspect-auto md:min-h-80" style="--ry: 18deg; --rz: -3deg" aria-label={`Visit ${p.name} (opens in a new tab)`}>
     <img
       src={p.image}
       alt={`Homepage of ${p.name}`}
@@ -17,29 +17,20 @@ const { project: p, index } = Astro.props;
       height="900"
       loading="lazy"
       decoding="async"
-      class="aspect-[16/10] w-full object-cover object-top"
+      class="mx-auto mt-[12%] w-[80%] md:absolute md:top-14 md:left-10 md:m-0 md:w-[105%] md:max-w-none"
     />
   </a>
-  <div class="flex flex-1 flex-col px-2 pt-5 pb-3">
-    <p class="label">{p.role}</p>
-    <h3 class="mt-2 text-xl font-semibold tracking-tight">{p.name}</h3>
-    <p class="mt-2 text-sm leading-relaxed text-muted">{p.summary}</p>
-    <ul class="mt-4 space-y-2">
-      {
-        p.highlights.map((h) => (
-          <li class="flex gap-2.5 text-[13px] leading-relaxed text-subtle">
-            <span class="mt-[7px] size-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-            <span>{h}</span>
-          </li>
-        ))
-      }
+  <div class="flex flex-col p-6 sm:p-9">
+    <div class="flex items-start justify-between gap-5">
+      <h3 class="text-3xl font-bold tracking-[-0.035em] sm:text-4xl">{p.name}</h3>
+      <a href={p.url} target="_blank" rel="noopener" class="go" aria-label={`Visit ${p.urlLabel} (opens in a new tab)`}>
+        <Arrow dir="out" class="size-5" />
+      </a>
+    </div>
+    <p class="mt-4 max-w-xl leading-relaxed font-semibold text-pretty">{p.summary}</p>
+    <ul class="mt-4 max-w-xl space-y-2 text-[0.9375rem] leading-relaxed text-muted">
+      {p.highlights.map((h) => <li class="border-l-2 border-line-strong pl-4">{h}</li>)}
     </ul>
-    <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
-      {p.stack.map((s) => <li class="pill">{s}</li>)}
-    </ul>
-    <a href={p.url} target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium">
-      <span class="link-underline">{p.urlLabel}</span>
-      <svg class="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
-    </a>
+    <p class="mt-auto pt-6 text-sm font-medium text-subtle"><span class="sr-only">Built with </span>{p.stack.join(", ")}</p>
   </div>
 </article>

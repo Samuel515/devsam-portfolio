@@ -51,7 +51,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en" class="no-js" data-theme="dark">
+<html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -61,21 +61,8 @@ const jsonLd = {
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content={person.name} />
 
-    <!-- Saved theme, else system preference, else dark. Runs before paint. -->
-    <script is:inline>
-      (() => {
-        const d = document.documentElement;
-        d.classList.remove("no-js");
-        let t = null;
-        try { t = localStorage.getItem("theme"); } catch {}
-        if (t !== "light" && t !== "dark") {
-          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        d.dataset.theme = t;
-      })();
-    </script>
-    <meta name="theme-color" content="#0b0f0d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f9fbfa" media="(prefers-color-scheme: light)" />
+    <script is:inline>document.documentElement.classList.remove("no-js");</script>
+    <meta name="theme-color" content="#060606" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
@@ -101,13 +88,10 @@ const jsonLd = {
   <body class="min-h-dvh bg-bg text-fg selection:bg-accent">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
       >Skip to content</a
     >
     <slot />
-
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"><span></span></div>
 
     <script>
       // ---------- Section links: /?about scrolls to #about, then the URL goes back to the page's own path ----------
@@ -172,44 +156,6 @@ const jsonLd = {
         if (document.readyState === "complete") run();
         else window.addEventListener("load", run, { once: true });
       }
-
-      // ---------- Custom cursor (mouse users only, off when reduced motion is requested) ----------
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion) {
-        const dot = document.querySelector<HTMLElement>(".cursor-dot")!;
-        const ring = document.querySelector<HTMLElement>(".cursor-ring")!;
-        const html = document.documentElement;
-        let x = -100, y = -100, rx = -100, ry = -100;
-        let started = false;
-
-        const frame = () => {
-          // ring eases toward the pointer
-          rx += (x - rx) * 0.2;
-          ry += (y - ry) * 0.2;
-          ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-          requestAnimationFrame(frame);
-        };
-
-        window.addEventListener("pointermove", (e) => {
-          if (e.pointerType !== "mouse") return;
-          x = e.clientX;
-          y = e.clientY;
-          dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-          if (!started) {
-            started = true;
-            rx = x;
-            ry = y;
-            html.classList.add("cursor-ready");
-            requestAnimationFrame(frame);
-          }
-          html.classList.remove("cursor-out");
-        }, { passive: true });
-
-        document.addEventListener("mouseleave", () => html.classList.add("cursor-out"));
-        document.addEventListener("pointerover", (e) => {
-          const hit = (e.target as HTMLElement).closest("a, button, [role='button'], input, textarea, select, label, [data-cursor='hover']");
-          ring.classList.toggle("is-hover", !!hit);
-        });
-      }
     </script>
 
     <script>
@@ -230,17 +176,6 @@ const jsonLd = {
           { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
         );
         els.forEach((el) => io.observe(el));
-      }
-
-      // Cursor spotlight on cards
-      if (window.matchMedia("(hover: hover)").matches) {
-        document.addEventListener("pointermove", (e) => {
-          const card = (e.target as HTMLElement).closest<HTMLElement>(".card");
-          if (!card) return;
-          const r = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-          card.style.setProperty("--my", `${e.clientY - r.top}px`);
-        });
       }
     </script>
   </body>

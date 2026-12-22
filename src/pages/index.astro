@@ -19,37 +19,33 @@ import { products, clientWork } from "@/data/site";
   <main id="main">
     <Hero />
 
-    <section id="work" class="border-t border-line py-24 sm:py-32">
-      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="work" class="py-24 sm:py-36">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
-          index="01"
-          label="Products I lead"
-          title="Products I architect, build and run."
-          intro="Products where I own the engineering, from system design and the codebase to hosting and DNS."
+          title="Work"
+          intro="Products I lead or help build, from system design and the codebase to hosting and DNS."
         />
-        <div class="space-y-6 sm:space-y-8">
+        <div class="grid gap-6 lg:grid-cols-2">
           {products.map((p, i) => <ProductCard project={p} index={i} />)}
         </div>
       </div>
     </section>
 
-    <section id="clients" class="border-t border-line py-24 sm:py-32">
-      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="clients" class="py-24 sm:py-36">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
-          index="02"
-          label="Client work"
-          title="Websites built for clients."
+          title="Clients"
           intro="Fast, search-friendly sites that I designed, built and deployed for businesses and professionals."
         />
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {clientWork.map((p, i) => <ClientCard project={p} index={i} />)}
+        <div class="space-y-6">
+          {clientWork.map((p) => <ClientCard project={p} />)}
         </div>
       </div>
     </section>
 
-    <Tools />
     <About />
     <Experience />
+    <Tools />
     <Services />
     <Contact />
   </main>
