@@ -4,7 +4,7 @@ import Nav from "@/components/Nav.astro";
 import Footer from "@/components/Footer.astro";
 import Arrow from "@/components/Arrow.astro";
 import { studio, products, clientWork, person, toolsSite } from "@/data/site";
-import { hubTools } from "@/data/tools-hub";
+import { toolsCount } from "@/data/tools-hub";
 
 const faqLd = {
   "@context": "https://schema.org",
@@ -27,8 +27,8 @@ const proof = [
   },
   {
     meta: "Built and run by me",
-    title: `${hubTools.length} free browser tools`,
-    body: "Everyday utilities for files and text that run in your browser, on their own site.",
+    title: `${toolsCount} free browser tools`,
+    body: "Everyday utilities for files, video, audio and text that run in your browser, on their own site.",
     href: `${toolsSite}/`,
     label: "devsamtools.com",
     external: true,

@@ -20,7 +20,7 @@ npm run build        # astro check + build
 npm run preview
 ```
 
-Content lives in `src/data/site.ts`. The tools index is in `src/data/tools-hub.ts`; the tools themselves, at `/tools/<slug>/`, are separate Workers in [devsam-tools](https://github.com/Samuel515/devsam-tools). Adding a tool to that file also adds its pages to the sitemaps, so deploy the tool first: the build reads its live sitemap.
+Content lives in `src/data/site.ts`. The free tools live at [devsamtools.com](https://devsamtools.com), built from [devsam-tools](https://github.com/Samuel515/devsam-tools). The featured ones are listed in `src/data/tools-hub.ts`, and the total is read from `devsamtools.com/tools.json` at build time, so redeploy after adding tools.
 
 ```sh
 npm run screenshots  # project screenshots from the live sites (uses Edge)
