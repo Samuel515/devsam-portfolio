@@ -1,7 +1,7 @@
 ---
 import ProsePage from "@/components/ProsePage.astro";
 import { person, toolsRepo, toolsSite } from "@/data/site";
-import { hubTools } from "@/data/tools-hub";
+import { toolsCount } from "@/data/tools-hub";
 ---
 
 <ProsePage
@@ -22,8 +22,8 @@ import { hubTools } from "@/data/tools-hub";
   <section>
     <h2>What the tools are for</h2>
     <p>
-      <a href={`${toolsSite}/`}>devsamtools.com</a> collects {hubTools.length} free utilities for everyday jobs with files and text: converting and
-      compressing images, turning bank statements into Excel, editing, signing and shrinking PDFs, making and scanning QR codes, formatting code, generating passwords and
+      <a href={`${toolsSite}/`}>devsamtools.com</a> collects {toolsCount} free utilities for everyday jobs: converting and
+      compressing images, trimming video and audio, turning bank statements into Excel, editing, signing and shrinking PDFs, making and scanning QR codes, formatting code, generating passwords and
       checking what a photo reveals about where it was taken. Each tool's page also explains how it works,
       what its settings do and how to fix common problems.
     </p>

@@ -2,7 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import Nav from "@/components/Nav.astro";
 import Footer from "@/components/Footer.astro";
-import { hubTools as tools } from "@/data/tools-hub";
+import { featuredTools as tools, toolsCount } from "@/data/tools-hub";
 import { toolsSite } from "@/data/site";
 
 const suggestions = [
@@ -51,6 +51,7 @@ const suggestions = [
               </li>
             ))
           }
+          <li><a href={`${toolsSite}/`} class="pill transition-colors hover:border-line-strong hover:text-fg">See all {toolsCount}</a></li>
         </ul>
       </div>
     </section>

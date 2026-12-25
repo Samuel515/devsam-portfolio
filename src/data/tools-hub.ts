@@ -1,156 +1,22 @@
-// The free browser tools, listed on the home page. Each one lives at devsamtools.com/<slug>/ and is built and deployed from the devsam-tools repo.
-// Slugs must match `path` in its packages/ui/src/tools.ts.
+// The free browser tools live at devsamtools.com/<slug>/ and are built from the devsam-tools repo.
+import { toolsSite } from "./site";
 
-export type HubTool = {
-  slug: string;
-  name: string;
-  tagline: string;
-  category: string;
-  description: string;
-};
-
-// Shown on the home page. The rest are one click away.
-export const featuredTools = ["bank-statement-converter", "pdf-toolkit", "background-remover", "image-converter", "photo-inspector", "qr-code-generator"];
-
-export const hubTools: HubTool[] = [
-  {
-    slug: "bank-statement-converter",
-    name: "Bank Statement Converter",
-    tagline: "Turn PDF statements into Excel, with balances checked.",
-    category: "Money",
-    description:
-      "Bank Statement Converter turns a PDF statement into Excel or CSV and checks that every balance adds up. Tested with OPay, PalmPay, Moniepoint and UBA statements, and the file never leaves your device.",
-  },
-  {
-    slug: "markdown-reader",
-    name: "Markdown Reader",
-    tagline: "Read, edit and export Markdown files.",
-    category: "Writing & text",
-    description:
-      "Markdown Reader opens .md files in a clean reading view, lets you edit them, and exports to PDF or HTML. It runs in your browser, so notes, READMEs, and docs stay on your device.",
-  },
-  {
-    slug: "image-converter",
-    name: "Image Converter",
-    tagline: "HEIC, WebP, PNG, JPG, AVIF and more.",
-    category: "Images",
-    description:
-      "Image Converter changes images between formats like PNG, JPG, WebP, AVIF, GIF, BMP, ICO, and HEIC. It handles conversion in the browser, which is useful for quick format fixes without uploading files to a server.",
-  },
-  {
-    slug: "pdf-to-image",
-    name: "PDF to Image",
-    tagline: "Turn PDF pages into high-quality images.",
-    category: "PDF",
-    description:
-      "PDF to Image turns PDF pages into PNG, JPG, or WebP images. It's useful when you need a page as an image for sharing, previews, slides, or social posts.",
-  },
-  {
-    slug: "image-compressor",
-    name: "Image Compressor",
-    tagline: "Shrink images by up to 80% with mozjpeg.",
-    category: "Images",
-    description:
-      "Image Compressor reduces image file size while keeping visual quality. It supports bulk compression and target file sizes, making it useful for web uploads, email attachments, and faster pages.",
-  },
-  {
-    slug: "pdf-toolkit",
-    name: "PDF Tools",
-    tagline: "Edit, sign, merge, split and protect PDFs.",
-    category: "PDF",
-    description:
-      "PDF Tools covers everyday document work in one place: edit and sign PDFs, fill in forms, merge, split, crop, add page numbers or a watermark, redact private details, and add or remove passwords. Everything runs in the browser without uploading files.",
-  },
-  {
-    slug: "qr-code-generator",
-    name: "QR Code Generator",
-    tagline: "Styled QR codes for links, Wi-Fi and WhatsApp.",
-    category: "QR & sharing",
-    description:
-      "QR Code Generator creates QR codes for links, Wi-Fi details, WhatsApp messages, contacts, and more. You can style the code and download it for print or digital use.",
-  },
-  {
-    slug: "qr-code-scanner",
-    name: "QR Code Scanner",
-    tagline: "Scan QR codes with your camera or an image.",
-    category: "QR & sharing",
-    description:
-      "QR Code Scanner reads QR codes from your camera or from an image you drop in. It gives you the decoded content quickly, with actions like opening links, copying text, and scanning again without leaving the page.",
-  },
-  {
-    slug: "dev-formatter",
-    name: "Dev Formatter",
-    tagline: "JSON, Base64, URL encoding and JWTs.",
-    category: "Developer tools",
-    description:
-      "Dev Formatter is a set of small developer utilities for formatting JSON, encoding and decoding Base64, encoding URLs, and decoding JWTs. It's handy for quick debugging and data checks in the browser.",
-  },
-  {
-    slug: "code-minifier",
-    name: "Code Minifier",
-    tagline: "Minify JavaScript, CSS, HTML and JSON.",
-    category: "Developer tools",
-    description:
-      "Code Minifier shrinks JavaScript, CSS, HTML, and JSON by removing unnecessary characters. It's useful when you want smaller assets or quick minified output for testing and delivery.",
-  },
-  {
-    slug: "javascript-obfuscator",
-    name: "JavaScript Obfuscator",
-    tagline: "Protect JavaScript from copying.",
-    category: "Developer tools",
-    description:
-      "JavaScript Obfuscator makes JavaScript harder to read and copy by transforming code structure and identifiers. It's useful for client-side code you want to add friction to, while keeping in mind that browser code can still be inspected.",
-  },
-  {
-    slug: "background-remover",
-    name: "Background Remover",
-    tagline: "AI background removal that runs in the browser.",
-    category: "Images",
-    description:
-      "Background Remover cuts out image backgrounds in the browser using AI for photos and a dedicated mode for signatures or logos. It's useful for product photos, profile pictures, and clean transparent assets.",
-  },
-  {
-    slug: "image-resizer",
-    name: "Image Resizer",
-    tagline: "Social, passport and custom sizes, perfectly framed.",
-    category: "Images",
-    description:
-      "Image Resizer crops and resizes images for common sizes like social posts, profile photos, passports, and custom dimensions. It helps you get the right size without stretching or guessing.",
-  },
-  {
-    slug: "pdf-compressor",
-    name: "PDF Compressor",
-    tagline: "Shrink PDFs for email and upload limits.",
-    category: "PDF",
-    description:
-      "PDF Compressor reduces PDF file size for email, portals, and upload limits. It can also aim for a target size, which is useful when a form requires a strict maximum.",
-  },
-  {
-    slug: "word-counter",
-    name: "Word Counter",
-    tagline: "Words, characters, reading time and keywords.",
-    category: "Writing & text",
-    description:
-      "Word Counter counts words, characters, sentences, paragraphs, and reading time. It's useful for essays, posts, scripts, and any writing where length matters.",
-  },
-  {
-    slug: "password-generator",
-    name: "Password Generator",
-    tagline: "Strong passwords and memorable passphrases.",
-    category: "QR & sharing",
-    description:
-      "Password Generator creates strong random passwords and memorable passphrases. It uses cryptographic randomness in the browser, so you can generate credentials without sending them anywhere.",
-  },
-  {
-    slug: "photo-inspector",
-    name: "Photo Inspector",
-    tagline: "See where a photo has been and remove its metadata.",
-    category: "Images",
-    description:
-      "Photo Inspector shows what a photo says about itself: when and where it was taken, the camera, the app that saved it, AI labels and Content Credentials, and clues about how it was shared. It can then remove the metadata, without re-saving the image, before you share it.",
-  },
+// Shown on the home page and the 404 page.
+export const featuredTools = [
+  { slug: "bank-statement-converter", name: "Bank Statement Converter", tagline: "Turn PDF statements into Excel, with balances checked." },
+  { slug: "pdf-toolkit", name: "PDF Tools", tagline: "Edit, sign, merge, split and protect PDFs." },
+  { slug: "background-remover", name: "Background Remover", tagline: "AI background removal that runs in the browser." },
+  { slug: "image-converter", name: "Image Converter", tagline: "HEIC, WebP, PNG, JPG, AVIF and more." },
+  { slug: "photo-inspector", name: "Photo Inspector", tagline: "See where a photo has been and remove its metadata." },
+  { slug: "qr-code-generator", name: "QR Code Generator", tagline: "Styled QR codes for links, Wi-Fi and WhatsApp." },
 ];
 
-export const getHubTool = (slug: string) => hubTools.find((t) => t.slug === slug);
-
-export const hubCategories = [...new Set(hubTools.map((t) => t.category))];
+// Read from the live site at build time. The fallback covers building offline.
+const FALLBACK_COUNT = 60;
+export const toolsCount = await fetch(`${toolsSite}/tools.json`, { signal: AbortSignal.timeout(5000) })
+  .then((r) => r.json())
+  .then((d): number => d.tools.length || FALLBACK_COUNT)
+  .catch(() => {
+    console.warn(`Couldn't read ${toolsSite}/tools.json, using ${FALLBACK_COUNT} as the tools count`);
+    return FALLBACK_COUNT;
+  });
