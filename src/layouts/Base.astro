@@ -95,6 +95,10 @@ const jsonLd = {
     <div class="edge-blur" aria-hidden="true"><i></i><i></i><i></i></div>
 
     <script>
+      import "@/scripts/scroll-marker";
+    </script>
+
+    <script>
       // ---------- Section links: /?about scrolls to #about, then the URL goes back to the page's own path ----------
       const SECTIONS = ["work", "clients", "tools", "about", "experience", "services", "contact", "packages"];
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
