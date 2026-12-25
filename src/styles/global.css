@@ -16,6 +16,7 @@
   --fg-subtle: #8f8c8a;
   --accent: #ff4d1f;
   --accent-fg: #120400;
+  --marker: rgb(140 140 140 / 0.7);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -56,6 +57,42 @@ html {
 ::-webkit-scrollbar-track { background: var(--bg); border-left: 1px solid var(--line); }
 ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* With a mouse and JS, the page scrollbar gives way to the floating marker (scripts/scroll-marker.ts). */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.no-js) { scrollbar-width: none; }
+  html:not(.no-js)::-webkit-scrollbar { display: none; }
+}
+.scroll-marker {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 200;
+  width: 14px;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.4s ease;
+}
+.scroll-marker.is-on {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: 0.12s;
+}
+.scroll-marker div::before {
+  content: "";
+  position: absolute;
+  inset: 0 4px 0 auto;
+  width: 5px;
+  border-radius: 999px;
+  background: var(--marker);
+  forced-color-adjust: none;
+  transition: width 0.12s ease;
+}
+.scroll-marker div:hover::before,
+.scroll-marker.is-held div::before { width: 8px; }
+@media print {
+  .scroll-marker { display: none; }
+}
 
 ::selection {
   background: var(--accent);
@@ -236,5 +273,7 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .stage img { transition: none; }
+  .stage img,
+  .scroll-marker,
+  .scroll-marker div::before { transition: none; }
 }

@@ -31,6 +31,7 @@ npm run brand        # share card, touch icon and favicons
 
 - Section links use a query (`/?about`) rather than a hash. `Base.astro` scrolls to the section and clears the query once it's reached.
 - The hero screen is `src/assets/verityscan-review-queue.png`, captured from the review queue on veritywave.com. The portrait in About is also cropped into the share card by `scripts/brand.mjs`.
+- With a mouse, the page scrollbar is replaced by a floating marker (`src/scripts/scroll-marker.ts`). Touch screens and no-JS visitors keep the real one.
 
 ## Deploy
 
