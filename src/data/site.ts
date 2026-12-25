@@ -17,15 +17,8 @@ export const hero = {
   eyebrow: "Fullstack engineer · Co-founder & CTO",
   headline: ["I build software", "people can trust."],
   intro:
-    "I design and ship products end to end, from the interface down to the infrastructure. Right now I lead engineering at VerityWave, where we build tools that detect AI-generated content and move money safely over a conversation.",
+    "I design and ship products end to end, from the interface down to the infrastructure. Right now I lead engineering at VerityWave.",
 };
-
-export const stats = [
-  { value: "3", label: "Live products" },
-  { value: "3", label: "Client sites shipped" },
-  { value: "2025", label: "Co-founded VerityWave" },
-  { value: "UI → DNS", label: "Ownership, end to end" },
-];
 
 export type Project = {
   slug: string;
@@ -35,6 +28,8 @@ export type Project = {
   image: string;
   role: string;
   period?: string;
+  /** One line for the home page. The rest shows on /work/. */
+  short: string;
   summary: string;
   highlights: string[];
   stack: string[];
@@ -50,6 +45,7 @@ export const products: Project[] = [
     image: "/projects/veritywave.webp",
     role: "Co-Founder & CTO",
     period: "2025 – Present",
+    short: "Detects AI-generated text, images, video, voice and code.",
     summary:
       "A multi-modal platform that detects AI-generated and manipulated content across text, images, video, voice and code.",
     highlights: [
@@ -68,6 +64,7 @@ export const products: Project[] = [
     image: "/projects/veripay.webp?v=2",
     role: "Fullstack engineer",
     period: "Launching soon",
+    short: "A money app for Nigeria that you use by typing or speaking.",
     summary:
       "A conversational money app for Nigeria, launching soon. Send money, pay bills and buy airtime by typing or speaking in English, Pidgin, Hausa, Yoruba or Igbo.",
     highlights: [
@@ -85,6 +82,7 @@ export const products: Project[] = [
     urlLabel: "alidu.veritywave.com",
     image: "/projects/alidu.webp",
     role: "Lead engineer",
+    short: "Plagiarism checks, secure exams and live classes for universities.",
     summary:
       "An academic platform for universities that puts integrity and learning in one place.",
     highlights: [
@@ -101,6 +99,7 @@ export const products: Project[] = [
     urlLabel: "nexusbotix.io",
     image: "/projects/nexusbotix.webp",
     role: "Frontend Lead",
+    short: "An AI chat widget for websites, with a web app for teams.",
     summary:
       "An embeddable AI chat widget that answers, engages and converts, with a companion web app for teams.",
     highlights: [
@@ -120,6 +119,7 @@ export const clientWork: Project[] = [
     urlLabel: "eurovic.devsamc.xyz",
     image: "/projects/eurovic.webp",
     role: "Design & development",
+    short: "Solar and electrical engineering, Lagos",
     summary:
       "Marketing site for an electrical and solar engineering firm in Lagos, with an interactive 3D hero and a solar estimate tool.",
     highlights: [
@@ -135,6 +135,7 @@ export const clientWork: Project[] = [
     urlLabel: "ikennaconsult.com",
     image: "/projects/ikennaconsult.webp",
     role: "Design & development",
+    short: "Accounting and tax, Lagos",
     summary:
       "Website for an accounting, tax, audit and advisory practice in Lagos.",
     highlights: [
@@ -150,6 +151,7 @@ export const clientWork: Project[] = [
     urlLabel: "stephenogbodo.com",
     image: "/projects/stephenogbodo.webp",
     role: "Design & development",
+    short: "Academic portfolio, McGill University",
     summary:
       "Academic portfolio for a pharmacoepidemiologist and PhD candidate at McGill University.",
     highlights: [
@@ -172,19 +174,16 @@ export const experience = [
     role: "Co-Founder & CTO",
     org: "VerityWave",
     period: "2025 – Present",
-    detail: "Lead engineering across VerityWave, VeriPay and ALIDU, from architecture and product to deployment and DNS.",
   },
   {
     role: "Frontend Lead",
     org: "Nexus Botix · Part-time",
     period: "Sep 2024 – Present",
-    detail: "",
   },
   {
     role: "Web Developer Intern",
     org: "Endgame, Abuja",
     period: "Apr 2024 – Sep 2024",
-    detail: "",
   },
 ];
 
@@ -194,7 +193,7 @@ export const education = [
   { title: "Cybersecurity", org: "Cisco", period: "" },
 ];
 
-// /work-with-me/ and the home page services section. Starting prices, NGN.
+// /work-with-me/. Starting prices, NGN.
 export const hire = {
   email: "samuel@devsamc.xyz",
   whatsapp: "2347045790953", // wa.me format
@@ -209,7 +208,6 @@ export const hire = {
       time: "About 1 week",
       summary: "A professional site that shows up on Google and turns visitors into calls and WhatsApp messages.",
       includes: ["Up to 5 pages, designed for phones first", "Contact form and WhatsApp button", "Google search and Google Business setup", "Fast loading and secure hosting setup"],
-      featured: true,
     },
     {
       name: "Online store",
@@ -217,7 +215,6 @@ export const hire = {
       time: "1–2 weeks",
       summary: "Sell online with a catalogue, cart and checkout your customers can pay through.",
       includes: ["Products, categories and stock", "Paystack or Flutterwave payments", "Order alerts by email or WhatsApp", "An easy admin to manage it all"],
-      featured: true,
     },
     {
       name: "Bookings and payments",
@@ -225,7 +222,6 @@ export const hire = {
       time: "1–2 weeks",
       summary: "Let clients book appointments, rooms or sessions and pay a deposit online.",
       includes: ["Calendar with available times", "Online deposits or full payment", "Automatic reminders", "Built for clinics, salons, hotels and consultants"],
-      featured: true,
     },
     {
       name: "Web app or portal",
@@ -233,7 +229,6 @@ export const hire = {
       time: "Quoted per project",
       summary: "Custom software for how your organisation works: school portals, dashboards, inventory and staff tools.",
       includes: ["Logins and roles for staff, students or customers", "Reports and dashboards", "Secure database and backups", "Built to grow with you"],
-      featured: false,
     },
     {
       name: "WhatsApp and automation",
@@ -241,7 +236,6 @@ export const hire = {
       time: "1–3 weeks",
       summary: "Take orders, answer questions and send reminders automatically, including with AI chat.",
       includes: ["WhatsApp ordering and support flows", "AI assistant trained on your business", "Connects to your website and payments", "From an engineer on VeriPay and Nexus Botix"],
-      featured: false,
     },
     {
       name: "Hosting and care",
@@ -249,7 +243,6 @@ export const hire = {
       time: "Ongoing",
       summary: "I keep your site online, secure and up to date, so you never have to think about it.",
       includes: ["Hosting, SSL and domain management", "Updates and security fixes", "Small text and image changes", "Fast help when something breaks"],
-      featured: false,
     },
   ],
   agencies:
@@ -383,7 +376,7 @@ export const studio = {
 
 export const contact = {
   heading: "Let's build something worth trusting.",
-  body: "I'm open to full-time roles, freelance and contract work, and collaborations. I'm also glad to talk with investors about VerityWave and with reviewers about study opportunities.",
+  body: "I'm open to full-time roles, contract work and collaborations.",
 };
 
 export const toolsRepo = "https://github.com/Samuel515/devsam-tools";

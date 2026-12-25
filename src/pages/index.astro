@@ -4,11 +4,9 @@ import Nav from "@/components/Nav.astro";
 import Hero from "@/components/Hero.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import ProductCard from "@/components/ProductCard.astro";
-import ClientCard from "@/components/ClientCard.astro";
+import Arrow from "@/components/Arrow.astro";
 import Tools from "@/components/Tools.astro";
 import About from "@/components/About.astro";
-import Experience from "@/components/Experience.astro";
-import Services from "@/components/Services.astro";
 import Contact from "@/components/Contact.astro";
 import Footer from "@/components/Footer.astro";
 import { products, clientWork } from "@/data/site";
@@ -21,32 +19,31 @@ import { products, clientWork } from "@/data/site";
 
     <section id="work" class="py-24 sm:py-36">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeader
-          title="Work"
-          intro="Products I lead or help build, from system design and the codebase to hosting and DNS."
-        />
+        <SectionHeader title="Work" />
         <div class="grid gap-6 lg:grid-cols-2">
-          {products.map((p, i) => <ProductCard project={p} index={i} />)}
+          {products.map((p, i) => <ProductCard project={p} index={i} brief />)}
         </div>
-      </div>
-    </section>
 
-    <section id="clients" class="py-24 sm:py-36">
-      <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeader
-          title="Clients"
-          intro="Fast, search-friendly sites that I designed, built and deployed for businesses and professionals."
-        />
-        <div class="space-y-6">
-          {clientWork.map((p) => <ClientCard project={p} />)}
-        </div>
+        <h3 id="clients" class="reveal mt-20 scroll-mt-24 text-3xl font-bold tracking-[-0.035em]">Client sites</h3>
+        <ul class="mt-6 grid gap-6 sm:grid-cols-3">
+          {
+            clientWork.map((c, i) => (
+              <li class="reveal" style={`--delay: ${i * 70}ms`}>
+                <a href={c.url} target="_blank" rel="noopener" class="group block">
+                  <img src={c.image} alt="" width="1440" height="900" loading="lazy" decoding="async" class="w-full rounded-2xl border border-line transition-colors group-hover:border-line-strong" />
+                  <span class="mt-4 block text-lg font-bold tracking-[-0.02em] transition-colors group-hover:text-accent">{c.name}</span>
+                  <span class="mt-1 block text-[0.9375rem] text-muted">{c.short}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a href="/work/" class="reveal btn mt-12">See the details <Arrow /></a>
       </div>
     </section>
 
     <About />
-    <Experience />
     <Tools />
-    <Services />
     <Contact />
   </main>
   <Footer />

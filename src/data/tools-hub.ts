@@ -9,6 +9,9 @@ export type HubTool = {
   description: string;
 };
 
+// Shown on the home page. The rest are one click away.
+export const featuredTools = ["bank-statement-converter", "pdf-toolkit", "background-remover", "image-converter", "photo-inspector", "qr-code-generator"];
+
 export const hubTools: HubTool[] = [
   {
     slug: "bank-statement-converter",

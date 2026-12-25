@@ -4,9 +4,8 @@ import { contact, person } from "@/data/site";
 
 const strip = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 const channels = [
-  { label: "Email", value: person.email, href: `mailto:${person.email}`, external: false },
-  { label: "LinkedIn", value: strip(person.linkedin), href: person.linkedin, external: true },
-  { label: "GitHub", value: strip(person.github), href: person.github, external: true },
+  { label: "LinkedIn", value: strip(person.linkedin), href: person.linkedin },
+  { label: "GitHub", value: strip(person.github), href: person.github },
 ];
 ---
 
@@ -16,7 +15,10 @@ const channels = [
     <div class="mt-12 grid gap-12 lg:grid-cols-12">
       <div class="reveal lg:col-span-5">
         <p class="text-lg leading-relaxed font-medium text-muted text-pretty">{contact.body}</p>
-        <a href={`mailto:${person.email}`} class="btn btn-primary mt-8">Send me an email <Arrow /></a>
+        <a href={`mailto:${person.email}`} class="btn btn-primary mt-8">{person.email} <Arrow /></a>
+        <p id="services" class="mt-8 leading-relaxed text-muted">
+          Need a website, store or app for your business? <a href="/work-with-me/" class="font-semibold text-fg underline decoration-line-strong underline-offset-4 hover:text-accent">See services and prices</a>.
+        </p>
       </div>
       <ul class="reveal border-t border-line-strong lg:col-span-6 lg:col-start-7">
         {
@@ -24,8 +26,8 @@ const channels = [
             <li class="border-b border-line">
               <a
                 href={c.href}
-                target={c.external ? "_blank" : undefined}
-                rel={c.external ? "noopener" : undefined}
+                target="_blank"
+                rel="noopener"
                 class="group flex items-center justify-between gap-4 py-5"
               >
                 <span class="min-w-0">
