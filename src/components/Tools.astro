@@ -2,14 +2,16 @@
 import SectionHeader from "./SectionHeader.astro";
 import Arrow from "./Arrow.astro";
 import { toolsRepo, toolsSite } from "@/data/site";
-import { hubTools as tools } from "@/data/tools-hub";
+import { featuredTools, hubTools } from "@/data/tools-hub";
+
+const tools = featuredTools.map((slug) => hubTools.find((t) => t.slug === slug)!);
 ---
 
 <section id="tools" class="py-24 sm:py-36">
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <SectionHeader
       title="Tools"
-      intro="Free, open-source utilities I built and maintain. Everything runs in the browser with WebAssembly and Web Workers, so they never see your files."
+      intro={`${hubTools.length} free tools I built. They run in your browser, so your files never leave your device.`}
     />
 
     <ul class="reveal grid gap-x-8 border-t border-line-strong sm:grid-cols-2 lg:grid-cols-3">
@@ -29,7 +31,7 @@ import { hubTools as tools } from "@/data/tools-hub";
     </ul>
 
     <div class="reveal mt-10 flex flex-wrap gap-3">
-      <a href={`${toolsSite}/`} class="btn">All tools and guides <Arrow dir="out" /></a>
+      <a href={`${toolsSite}/`} class="btn">See all {hubTools.length} tools <Arrow dir="out" /></a>
       <a href={toolsRepo} target="_blank" rel="noopener" class="btn">Source on GitHub <Arrow dir="out" /></a>
     </div>
   </div>

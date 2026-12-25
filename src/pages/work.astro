@@ -1,0 +1,38 @@
+---
+// Every project in full. The home page shows one line each.
+import Base from "@/layouts/Base.astro";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import ProductCard from "@/components/ProductCard.astro";
+import ClientCard from "@/components/ClientCard.astro";
+import { clientWork, person, products } from "@/data/site";
+---
+
+<Base
+  title={`Work · ${person.name}`}
+  description="Products Samuel Ogbodo leads or helps build, including VerityWave, VeriPay, ALIDU and Nexus Botix, plus client websites, with the engineering and stack behind each."
+>
+  <Nav />
+  <main id="main">
+    <section class="relative pt-36 pb-20 sm:pt-44 sm:pb-28">
+      <div class="rails pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <h1 class="reveal page-title mb-12 sm:mb-16"><span class="slash">Work</span></h1>
+        <div class="grid gap-6 lg:grid-cols-2">
+          {products.map((p, i) => <ProductCard project={p} index={i} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="clients" class="pt-10 pb-24 sm:pb-36">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeader title="Client sites" />
+        <div class="space-y-6">
+          {clientWork.map((p) => <ClientCard project={p} />)}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

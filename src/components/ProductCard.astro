@@ -5,8 +5,10 @@ import Arrow from "./Arrow.astro";
 interface Props {
   project: Project;
   index: number;
+  /** Home page version: one line, no details. */
+  brief?: boolean;
 }
-const { project: p, index } = Astro.props;
+const { project: p, index, brief } = Astro.props;
 const tilt = index % 2 ? "--ry: 14deg; --rz: -4deg" : "";
 ---
 
@@ -34,16 +36,16 @@ const tilt = index % 2 ? "--ry: 14deg; --rz: -4deg" : "";
       </a>
     </div>
 
-    <p class="mt-6 text-lg leading-snug font-semibold text-pretty">{p.summary}</p>
-    <ul class="mt-5 space-y-3 text-[0.9375rem] leading-relaxed text-muted">
+    <p class="mt-6 text-lg leading-snug font-semibold text-pretty">{brief ? p.short : p.summary}</p>
+    {!brief && <ul class="mt-5 space-y-3 text-[0.9375rem] leading-relaxed text-muted">
       {p.highlights.map((h) => <li class="border-l-2 border-line-strong pl-4">{h}</li>)}
-    </ul>
+    </ul>}
 
-    <p class="mt-auto pt-7 text-sm leading-relaxed font-medium text-subtle">
+    {!brief && <p class="mt-auto pt-7 text-sm leading-relaxed font-medium text-subtle">
       <span class="sr-only">Built with </span>{p.stack.join(", ")}
-    </p>
+    </p>}
     {
-      p.extraLink && (
+      !brief && p.extraLink && (
         <a href={p.extraLink.url} target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold hover:text-accent">
           {p.extraLink.label} <Arrow dir="out" class="size-3.5" />
         </a>

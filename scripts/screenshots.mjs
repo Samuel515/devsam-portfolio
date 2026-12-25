@@ -20,10 +20,11 @@ const only = process.argv.slice(2);
 
 for (const [name, url] of Object.entries(sites)) {
   if (only.length && !only.includes(name)) continue;
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   try {
     await page.goto(url, { waitUntil: "networkidle", timeout: 45000 });
     await page.waitForTimeout(2500); // let intro animations settle
+    await page.addStyleTag({ content: "html { scrollbar-width: none } ::-webkit-scrollbar { display: none }" });
     // Hide cookie banners so they do not appear in the shot.
     await page.evaluate(() => {
       for (const el of document.querySelectorAll("body *")) {

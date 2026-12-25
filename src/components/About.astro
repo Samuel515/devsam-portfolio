@@ -2,7 +2,7 @@
 import { Picture } from "astro:assets";
 import portrait from "@/assets/samuel-ogbodo.jpeg";
 import SectionHeader from "./SectionHeader.astro";
-import { person, skills } from "@/data/site";
+import { education, experience, person, skills } from "@/data/site";
 ---
 
 <section id="about" class="relative py-24 sm:py-36">
@@ -12,7 +12,7 @@ import { person, skills } from "@/data/site";
 
     <div class="grid items-end gap-10 lg:grid-cols-12">
       <p class="reveal text-[clamp(1.6rem,3.4vw,2.9rem)] leading-[1.15] font-bold tracking-[-0.035em] text-pretty lg:col-span-8">
-        I'm a fullstack engineer who owns the whole product. In 2025 I co-founded VerityWave Innovations, where I'm CTO.
+        I'm as comfortable designing an interface as I am planning GPU infrastructure, writing a payment state machine or configuring DNS.
       </p>
       <Picture
         src={portrait}
@@ -26,33 +26,37 @@ import { person, skills } from "@/data/site";
       />
     </div>
 
-    <div class="mt-14 grid gap-14 lg:grid-cols-12">
-      <div class="reveal space-y-5 leading-relaxed font-medium text-muted text-pretty lg:col-span-5">
-        <p>
-          I'm a computer science graduate based in Nigeria. At VerityWave we build tools that detect and verify AI-generated
-          content, along with products like VeriPay and ALIDU that depend on that same trust.
-        </p>
-        <p>
-          My work runs across frontend, backend, UI/UX and deployment, and I usually have several products in flight at once.
-          I'm as comfortable designing an interface as I am planning GPU infrastructure, writing a payment state machine or
-          configuring DNS.
-        </p>
-        <p>
-          What I care about most is software people can rely on: clear architecture, fast pages, careful security and
-          interfaces that feel considered.
+    <div class="mt-16 grid gap-14 lg:grid-cols-2 lg:gap-20">
+      <div id="experience" class="reveal scroll-mt-24">
+        <h3 class="text-2xl font-bold tracking-[-0.03em]">Experience</h3>
+        <ol class="mt-5 border-t border-line-strong">
+          {
+            experience.map((e) => (
+              <li class="border-b border-line py-5">
+                <p class="font-bold">{e.role}</p>
+                <p class="mt-1 font-medium text-muted">{e.org}<span class="text-subtle"> · {e.period}</span></p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-5 text-[0.9375rem] leading-relaxed text-muted">
+          {education.map((e) => `${e.title}, ${e.org}${e.period && `, ${e.period}`}`).join(" · ")}
         </p>
       </div>
 
-      <dl class="reveal border-t border-line-strong lg:col-span-7 lg:self-start">
-        {
-          skills.map((s) => (
-            <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
-              <dt class="font-bold">{s.group}</dt>
-              <dd class="leading-relaxed font-medium text-muted">{s.items.join(", ")}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <div class="reveal">
+        <h3 class="text-2xl font-bold tracking-[-0.03em]">Skills</h3>
+        <dl class="mt-5 border-t border-line-strong">
+          {
+            skills.map((s) => (
+              <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[8rem_1fr] sm:gap-6">
+                <dt class="font-bold">{s.group}</dt>
+                <dd class="leading-relaxed font-medium text-muted">{s.items.join(", ")}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
     </div>
   </div>
 </section>
