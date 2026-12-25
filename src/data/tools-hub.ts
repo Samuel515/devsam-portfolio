@@ -4,11 +4,11 @@ import { toolsSite } from "./site";
 // Shown on the home page and the 404 page.
 export const featuredTools = [
   { slug: "bank-statement-converter", name: "Bank Statement Converter", tagline: "Turn PDF statements into Excel, with balances checked." },
-  { slug: "pdf-toolkit", name: "PDF Tools", tagline: "Edit, sign, merge, split and protect PDFs." },
+  { slug: "video-compressor", name: "Video Compressor", tagline: "Make a video small enough to send, at the size you choose." },
   { slug: "background-remover", name: "Background Remover", tagline: "AI background removal that runs in the browser." },
-  { slug: "image-converter", name: "Image Converter", tagline: "HEIC, WebP, PNG, JPG, AVIF and more." },
-  { slug: "photo-inspector", name: "Photo Inspector", tagline: "See where a photo has been and remove its metadata." },
-  { slug: "qr-code-generator", name: "QR Code Generator", tagline: "Styled QR codes for links, Wi-Fi and WhatsApp." },
+  { slug: "screen-recorder", name: "Screen Recorder", tagline: "Record your screen with sound, with nothing to install." },
+  { slug: "pdf-toolkit", name: "PDF Tools", tagline: "Edit, sign, merge, split and protect PDFs." },
+  { slug: "logo-animator", name: "Logo Animator", tagline: "Make a logo pop, slide or spin, and save it as a GIF or video." },
 ];
 
 // Read from the live site at build time. The fallback covers building offline.
