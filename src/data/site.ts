@@ -162,6 +162,63 @@ export const clientWork: Project[] = [
   },
 ];
 
+export type Game = {
+  slug: string;
+  name: string;
+  /** Google Play package name. */
+  package: string;
+  /** Set to true once the game is public on Google Play. The card then links to it. */
+  live: boolean;
+  summary: string;
+  detail: string;
+};
+
+export const playUrl = (g: Game) => `https://play.google.com/store/apps/details?id=${g.package}`;
+
+/** The first two get the large cards on /work/. */
+export const games: Game[] = [
+  {
+    slug: "elbows-out",
+    name: "Elbows Out",
+    package: "xyz.devsamc.elbowsout",
+    live: false,
+    summary: "Sixteen quick games for two, three or four people on one phone.",
+    detail: "Everyone takes a corner and uses one finger. The computer can play any empty corner.",
+  },
+  {
+    slug: "brickadoo",
+    name: "Brickadoo",
+    package: "xyz.devsamc.brickadoo",
+    live: false,
+    summary: "The little brick handheld is back, with twenty games on one tiny screen.",
+    detail: "Every game has ten speeds and ten levels. Close the app halfway and carry on later.",
+  },
+  {
+    slug: "dont-break-prod",
+    name: "Don't Break Prod",
+    package: "xyz.devsamc.dontbreakprod",
+    live: false,
+    summary: "Review pull requests from AI teammates. Approve the good, catch the bug.",
+    detail: "Real bugs in JavaScript, TypeScript, Python, React and SQL.",
+  },
+  {
+    slug: "bigger-half",
+    name: "Bigger Half",
+    package: "xyz.devsamc.biggerhalf",
+    live: false,
+    summary: "Swipe once to cut the food in half, and keep Bo and Dot happy.",
+    detail: "Every food is cut exactly where you swipe, and both sides are measured.",
+  },
+  {
+    slug: "room-for-one-more",
+    name: "Room for One More",
+    package: "xyz.devsamc.roomforonemore",
+    live: false,
+    summary: "Gus is late and the bus is full. Turn him, slide him, squeeze him in.",
+    detail: "Every crowd is new, and there's always a gap that fits.",
+  },
+];
+
 export const skills = [
   { group: "Frontend", items: ["React", "TypeScript", "Next.js", "TanStack", "Astro", "Tailwind CSS", "GSAP", "Three.js"] },
   { group: "Backend", items: ["Node.js", "NestJS", "FastAPI", "Deno", "Supabase", "PostgreSQL", "Redis", "BullMQ", "Celery"] },

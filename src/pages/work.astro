@@ -5,13 +5,14 @@ import Nav from "@/components/Nav.astro";
 import Footer from "@/components/Footer.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import ProductCard from "@/components/ProductCard.astro";
+import GameCard from "@/components/GameCard.astro";
 import ClientCard from "@/components/ClientCard.astro";
-import { clientWork, person, products } from "@/data/site";
+import { clientWork, games, person, products } from "@/data/site";
 ---
 
 <Base
   title={`Work · ${person.name}`}
-  description="Products Samuel Ogbodo leads or helps build, including VerityWave, VeriPay, ALIDU and Nexus Botix, plus client websites, with the engineering and stack behind each."
+  description="Products Samuel Ogbodo leads or helps build, including VerityWave, VeriPay, ALIDU and Nexus Botix, plus Android games and client websites, with the engineering and stack behind each."
 >
   <Nav />
   <main id="main">
@@ -21,6 +22,15 @@ import { clientWork, person, products } from "@/data/site";
         <h1 class="reveal page-title mb-12 sm:mb-16"><span class="slash">Work</span></h1>
         <div class="grid gap-6 lg:grid-cols-2">
           {products.map((p, i) => <ProductCard project={p} index={i} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="games" class="py-10 sm:py-16">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeader title="Games" intro="Five Android games I made. They work offline, with no ads and no account." />
+        <div class="grid gap-6 lg:grid-cols-6">
+          {games.map((g, i) => <GameCard game={g} class={i < 2 ? "lg:col-span-3" : "lg:col-span-2"} />)}
         </div>
       </div>
     </section>
